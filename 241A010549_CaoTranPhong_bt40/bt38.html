@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập 38 - Trắc nghiệm Tổng hợp</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           1. BIẾN CSS (DESIGN TOKENS) CHO CHẾ ĐỘ SÁNG & TỐI
+           ========================================================= */
+        :root {
+            --bg-page: #f8fafc;
+            --grid-line: rgba(148, 163, 184, 0.16);
+            --bg-card: rgba(255, 255, 255, 0.94);
+            --bg-subtle: #f1f5f9;
+            --text-main: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --emerald: #10b981;
+            --emerald-dark: #059669;
+            --emerald-soft: #ecfdf5;
+            --emerald-border: #a7f3d0;
+            --amber: #d97706;
+            --amber-soft: #fffbeb;
+            --amber-border: #fde68a;
+            --blue: #2563eb;
+            --blue-hover: #1d4ed8;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 8px 10px -6px rgba(15, 23, 42, 0.03);
+            --radius-xl: 24px;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body.dark {
+            --bg-page: #090d16;
+            --grid-line: rgba(148, 163, 184, 0.08);
+            --bg-card: rgba(15, 23, 42, 0.92);
+            --bg-subtle: #1e293b;
+            --text-main: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-color: #1e293b;
+            --emerald: #34d399;
+            --emerald-dark: #10b981;
+            --emerald-soft: rgba(16, 185, 129, 0.14);
+            --emerald-border: rgba(16, 185, 129, 0.3);
+            --amber: #fbbf24;
+            --amber-soft: rgba(245, 158, 11, 0.14);
+            --amber-border: rgba(245, 158, 11, 0.3);
+            --blue: #3b82f6;
+            --blue-hover: #60a5fa;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+            --shadow-md: 0 14px 30px -6px rgba(0, 0, 0, 0.5);
+        }
+
+        /* =========================================================
+           2. CẤU HÌNH CƠ BẢN & NỀN LƯỚI Ô VUÔNG
+           ========================================================= */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--bg-page);
+            background-image:
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            background-size: 28px 28px;
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            transition: background-color var(--transition), color var(--transition);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1020px;
+            margin: 0 auto;
+            padding: 36px 20px 56px;
+        }
+
+        /* =========================================================
+           3. HEADER & DARK MODE TOGGLE
+           ========================================================= */
+        .header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .header-left {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            width: fit-content;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            background-color: var(--emerald-soft);
+            color: var(--emerald-dark);
+            border: 1px solid var(--emerald-border);
+        }
+
+        body.dark .status-badge {
+            color: var(--emerald);
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--emerald);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+        }
+
+        .page-title {
+            font-size: clamp(1.6rem, 3.6vw, 2.25rem);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            line-height: 1.2;
+        }
+
+        .student-pill {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 12px;
+            width: fit-content;
+            padding: 9px 16px;
+            border-radius: var(--radius-md);
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            backdrop-filter: blur(8px);
+        }
+
+        .student-pill strong {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .student-pill .sep {
+            color: var(--border-color);
+        }
+
+        .student-pill .mono {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .theme-btn {
+            width: 46px;
+            height: 46px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            flex-shrink: 0;
+            transition: transform 0.15s ease, background-color var(--transition), border-color var(--transition);
+        }
+
+        .theme-btn:hover {
+            background-color: var(--bg-subtle);
+            transform: translateY(-1px);
+        }
+
+        .theme-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .icon-sun { display: none; color: #fbbf24; }
+        body.dark .icon-sun { display: block; }
+        body.dark .icon-moon { display: none; }
+
+        /* =========================================================
+           4. BENTO CARDS CHUNG
+           ========================================================= */
+        .main-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .bento-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: 26px 28px;
+            box-shadow: var(--shadow-md);
+            backdrop-filter: blur(10px);
+            transition: background-color var(--transition), border-color var(--transition);
+        }
+
+        .section-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .section-eyebrow svg {
+            width: 16px;
+            height: 16px;
+            color: var(--emerald);
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title svg {
+            width: 22px;
+            height: 22px;
+            color: var(--emerald);
+            flex-shrink: 0;
+        }
+
+        /* =========================================================
+           5. THẺ YÊU CẦU BÀI TẬP
+           ========================================================= */
+        .req-text {
+            font-size: 0.98rem;
+            font-weight: 500;
+            color: var(--text-main);
+            margin-bottom: 14px;
+        }
+
+        .link-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .quiz-link-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: var(--radius-md);
+            background-color: var(--emerald-soft);
+            border: 1px solid var(--emerald-border);
+            color: var(--emerald-dark);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            word-break: break-all;
+            transition: background-color var(--transition), transform 0.15s ease;
+        }
+
+        body.dark .quiz-link-box {
+            color: var(--emerald);
+        }
+
+        .quiz-link-box:hover {
+            transform: translateY(-1px);
+            text-decoration: underline;
+        }
+
+        .quiz-link-box svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: background-color var(--transition), color var(--transition), border-color var(--transition), transform 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-subtle);
+            color: var(--text-main);
+            border-color: var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text-muted);
+        }
+
+        .btn-emerald {
+            background-color: #059669;
+            color: #ffffff;
+        }
+
+        .btn-emerald:hover {
+            background-color: #047857;
+        }
+
+        .btn-ghost {
+            background-color: transparent;
+            color: var(--text-secondary);
+            border-color: var(--border-color);
+        }
+
+        .btn-ghost:hover {
+            background-color: var(--bg-subtle);
+            color: var(--text-main);
+        }
+
+        .meta-badges {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .meta-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: var(--radius-sm);
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .req-note {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .req-note svg {
+            width: 16px;
+            height: 16px;
+            color: var(--amber);
+            flex-shrink: 0;
+        }
+
+        /* =========================================================
+           6. KHU VỰC THỐNG KÊ KẾT QUẢ (BENTO GRID)
+           ========================================================= */
+        .stats-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 26px;
+        }
+
+        .stats-sub {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 28px;
+            align-items: center;
+        }
+
+        /* Biểu đồ SVG Donut */
+        .donut-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 16px;
+            border-radius: var(--radius-lg);
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+        }
+
+        .donut-wrap {
+            position: relative;
+            width: 176px;
+            height: 176px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .donut-svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .donut-track {
+            fill: none;
+            stroke: var(--border-color);
+            stroke-width: 12;
+        }
+
+        .donut-progress {
+            fill: none;
+            stroke: var(--emerald);
+            stroke-width: 12;
+            stroke-linecap: round;
+            stroke-dasharray: 314.16;
+            stroke-dashoffset: 314.16;
+            transition: stroke-dashoffset 1.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .donut-center {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 12px;
+        }
+
+        .donut-value {
+            font-size: 2.25rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--text-main);
+            line-height: 1.1;
+        }
+
+        .donut-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--emerald-dark);
+            margin-top: 4px;
+        }
+
+        body.dark .donut-label {
+            color: var(--emerald);
+        }
+
+        /* Cột phải: Progress Bar + 4 KPI Cards */
+        .stats-right {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .progress-panel {
+            padding: 18px 20px;
+            border-radius: var(--radius-lg);
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+        }
+
+        .progress-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .progress-title {
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .progress-legend {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .legend-good { color: var(--emerald-dark); }
+        body.dark .legend-good { color: var(--emerald); }
+        .legend-bad { color: var(--text-muted); }
+
+        .progress-track {
+            height: 14px;
+            width: 100%;
+            border-radius: 999px;
+            background-color: var(--border-color);
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #10b981, #34d399);
+            transition: width 1.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .progress-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .progress-pill {
+            padding: 2px 10px;
+            border-radius: 999px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        /* 4 Thẻ KPI */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .kpi-card {
+            padding: 16px;
+            border-radius: var(--radius-lg);
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .kpi-card.kpi-emerald {
+            background-color: var(--emerald-soft);
+            border-color: var(--emerald-border);
+        }
+
+        .kpi-card.kpi-gold {
+            background-color: var(--amber-soft);
+            border-color: var(--amber-border);
+        }
+
+        .kpi-label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .kpi-card.kpi-emerald .kpi-label { color: var(--emerald-dark); }
+        body.dark .kpi-card.kpi-emerald .kpi-label { color: var(--emerald); }
+        .kpi-card.kpi-gold .kpi-label { color: var(--amber); }
+
+        .kpi-label svg {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+
+        .kpi-value {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+
+        .kpi-card.kpi-emerald .kpi-value { color: var(--emerald-dark); }
+        body.dark .kpi-card.kpi-emerald .kpi-value { color: var(--emerald); }
+        .kpi-card.kpi-gold .kpi-value { color: var(--amber); }
+
+        .kpi-unit {
+            font-size: 0.82rem;
+            font-weight: 600;
+            opacity: 0.78;
+        }
+
+        .kpi-sub {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--amber);
+        }
+
+        /* =========================================================
+           7. KHU VỰC MINH CHỨNG KẾT QUẢ (EVIDENCE SECTION)
+           ========================================================= */
+        .evidence-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .evidence-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mode-tabs {
+            display: inline-flex;
+            padding: 4px;
+            border-radius: var(--radius-md);
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+        }
+
+        .mode-tab {
+            padding: 7px 14px;
+            border-radius: var(--radius-sm);
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color var(--transition), color var(--transition), box-shadow var(--transition);
+        }
+
+        .mode-tab.active {
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .evidence-stage {
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            background-color: var(--bg-subtle);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* --- CHẾ ĐỘ 1: KHUNG TRÌNH DUYỆT MÔ PHỎNG ĐỀ THI GỐC --- */
+        .browser-frame {
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+
+        .browser-bar {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            background-color: #e2e8f0;
+            border-bottom: 1px solid #cbd5e1;
+        }
+
+        .browser-dots {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .browser-dots span {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .dot-red { background-color: #ef4444; }
+        .dot-yellow { background-color: #f59e0b; }
+        .dot-green { background-color: #22c55e; }
+
+        .browser-url {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.78rem;
+            color: #334155;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+
+        .browser-url svg {
+            width: 13px;
+            height: 13px;
+            color: #16a34a;
+            flex-shrink: 0;
+        }
+
+        .quiz-mock-body {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 24px 20px 28px;
+        }
+
+        .quiz-sheet {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .q-box {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 16px 18px;
+            background-color: #ffffff;
+        }
+
+        .q-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+
+        .q-options {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .q-option {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 0.88rem;
+            color: #334155;
+        }
+
+        .radio-dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            border: 1.5px solid #94a3b8;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .q-option.selected {
+            color: #0f172a;
+            font-weight: 600;
+        }
+
+        .q-option.selected .radio-dot {
+            border-color: #2563eb;
+        }
+
+        .q-option.selected .radio-dot::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #2563eb;
+        }
+
+        .mock-submit-wrap {
+            display: flex;
+            justify-content: center;
+            padding-top: 6px;
+        }
+
+        .mock-submit-btn {
+            padding: 10px 22px;
+            border-radius: 8px;
+            background-color: #0284c7;
+            color: #ffffff;
+            font-size: 0.88rem;
+            font-weight: 600;
+            border: none;
+            box-shadow: 0 2px 6px rgba(2, 132, 199, 0.3);
+        }
+
+        .mock-result-banner {
+            margin-top: 18px;
+            padding: 15px 18px;
+            border-radius: 10px;
+            background-color: #e0f2fe;
+            border: 1px solid #bae6fd;
+            color: #0c4a6e;
+            font-size: 0.92rem;
+            font-weight: 500;
+        }
+
+        .mock-result-banner strong {
+            font-weight: 800;
+            color: #0369a1;
+        }
+
+        .mock-quiz-footer {
+            margin-top: 14px;
+            font-size: 0.78rem;
+            color: #64748b;
+            text-align: left;
+            padding-left: 4px;
+        }
+
+        /* --- CHẾ ĐỘ 2: TẢI ẢNH CHỤP MÀN HÌNH GỐC --- */
+        .upload-panel {
+            padding: 20px;
+        }
+
+        .dropzone {
+            padding: 44px 20px;
+            border: 2px dashed var(--border-color);
+            border-radius: var(--radius-md);
+            background-color: var(--bg-card);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            transition: border-color var(--transition), background-color var(--transition);
+        }
+
+        .dropzone.drag-over {
+            border-color: var(--emerald);
+            background-color: var(--emerald-soft);
+        }
+
+        .dropzone-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--emerald);
+        }
+
+        .dropzone-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .dropzone-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .dropzone-desc {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            max-width: 460px;
+        }
+
+        .dropzone-desc code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            padding: 2px 6px;
+            border-radius: 6px;
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            font-size: 0.8rem;
+        }
+
+        .uploaded-preview {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .uploaded-img-wrap {
+            position: relative;
+            cursor: zoom-in;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .uploaded-img-wrap img {
+            max-width: 100%;
+            max-height: 540px;
+            display: block;
+            object-fit: contain;
+        }
+
+        .uploaded-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .uploaded-filename {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        /* =========================================================
+           8. LIGHTBOX PHÓNG TO & TOAST
+           ========================================================= */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background-color: rgba(9, 13, 22, 0.92);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .lightbox.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox img {
+            max-width: 95vw;
+            max-height: 90vh;
+            border-radius: var(--radius-md);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+            object-fit: contain;
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background-color: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .lightbox-close:hover {
+            background-color: rgba(255, 255, 255, 0.24);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1100;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 18px;
+            border-radius: var(--radius-md);
+            background-color: #0f172a;
+            color: #ffffff;
+            font-size: 0.88rem;
+            font-weight: 500;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+            transform: translateY(20px);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+
+        body.dark .toast {
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast svg {
+            width: 18px;
+            height: 18px;
+            color: #10b981;
+            flex-shrink: 0;
+        }
+
+        /* =========================================================
+           9. FOOTER & RESPONSIVE
+           ========================================================= */
+        .footer {
+            margin-top: 38px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.86rem;
+            color: var(--text-muted);
+        }
+
+        .footer strong {
+            color: var(--text-main);
+        }
+
+        @media (max-width: 860px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 24px 14px 40px;
+            }
+            .bento-card {
+                padding: 20px 18px;
+                border-radius: 20px;
+            }
+            .header {
+                align-items: flex-start;
+            }
+            .student-pill .sep {
+                display: none;
+            }
+            .quiz-mock-body {
+                padding: 16px 12px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Thanh điều hướng liên kết về Hệ thống ClinicCare & Bài tập 39 -->
+    <div style="position:sticky;top:0;z-index:9999;background:rgba(255,253,249,0.95);backdrop-filter:blur(8px);border-bottom:1px solid #e2e8f0;padding:10px 16px;font-family:'Inter','Segoe UI',system-ui,sans-serif;">
+        <div style="max-width:1020px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+            <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;background:#2C2420;color:#F7F3EB;text-decoration:none;font-size:13px;font-weight:600;">← Quay lại ClinicCare (Bài 40)</a>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <a href="bt37.html" style="padding:6px 12px;border-radius:8px;border:1px solid #cbd5e1;background:#ffffff;color:#1e293b;text-decoration:none;font-size:12.5px;font-weight:600;">Bài tập 37</a>
+                <a href="bt39.html" style="padding:6px 12px;border-radius:8px;border:1px solid #B84A39;background:rgba(184,74,57,0.08);color:#B84A39;text-decoration:none;font-size:12.5px;font-weight:700;">Bài tập 39 (T4–T8 &amp; K4–K8)</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- 1. HEADER & DARK MODE -->
+        <header class="header">
+            <div class="header-left">
+                <span class="status-badge">
+                    <span class="pulse-dot"></span>
+                    Hoàn thành xuất sắc • 10/10
+                </span>
+                <h1 class="page-title">Bài tập 38 - Trắc nghiệm Tổng hợp</h1>
+                <div class="student-pill">
+                    <strong>Cao Trần Phong</strong>
+                    <span class="sep">|</span>
+                    <span>MSSV: <span class="mono">241A010549</span></span>
+                    <span class="sep">|</span>
+                    <span>Khoa Công nghệ Thông tin</span>
+                </div>
+            </div>
+
+            <button id="themeToggle" class="theme-btn" type="button" aria-label="Chuyển đổi chế độ Sáng / Tối" title="Chuyển đổi chế độ Sáng / Tối">
+                <svg class="icon-moon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                </svg>
+                <svg class="icon-sun" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <path stroke-linecap="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+                </svg>
+            </button>
+        </header>
+
+        <main class="main-stack">
+            <!-- 2. THẺ YÊU CẦU BÀI TẬP -->
+            <section class="bento-card" aria-labelledby="req-heading">
+                <div id="req-heading" class="section-eyebrow">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    Yêu cầu bài tập
+                </div>
+
+                <p class="req-text">Đề nghị các bạn vào link sau đây làm bài trắc nghiệm Tổng hợp</p>
+
+                <div class="link-row">
+                    <a class="quiz-link-box" href="https://ntan-tdt.github.io/ltw.vhu.io/tr_tonghop.html" target="_blank" rel="noopener noreferrer">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                        https://ntan-tdt.github.io/ltw.vhu.io/tr_tonghop.html
+                    </a>
+
+                    <button id="copyLinkBtn" class="btn btn-secondary" type="button">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                        </svg>
+                        Sao chép link
+                    </button>
+                </div>
+
+                <div class="meta-badges">
+                    <span class="meta-chip">Học phần: Thiết kế Web &amp; Lập trình HTML</span>
+                    <span class="meta-chip">50 câu hỏi • 11/12/2026</span>
+                </div>
+
+                <p class="req-note">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    Chụp lại màn hình kết quả và đưa lên mục này.
+                </p>
+            </section>
+
+            <!-- 3. KHU VỰC THỐNG KÊ KẾT QUẢ (BENTO GRID) -->
+            <section class="bento-card" aria-labelledby="stats-heading">
+                <div class="stats-header">
+                    <div>
+                        <h2 id="stats-heading" class="section-title">
+                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            </svg>
+                            Thống kê kết quả chi tiết
+                        </h2>
+                        <p class="stats-sub">Quiz Tổng hợp cuối kỳ • Hoàn thành lúc 08:37 AM, 11/12/2026</p>
+                    </div>
+                    <span class="meta-chip">Đại học Văn Hiến (VHU)</span>
+                </div>
+
+                <div class="stats-grid">
+                    <!-- Biểu đồ SVG Donut -->
+                    <div class="donut-card">
+                        <div class="donut-wrap">
+                            <svg class="donut-svg" viewBox="0 0 120 120">
+                                <circle class="donut-track" cx="60" cy="60" r="50"></circle>
+                                <circle id="donutProgress" class="donut-progress" cx="60" cy="60" r="50"></circle>
+                            </svg>
+                            <div class="donut-center">
+                                <span id="donutValue" class="donut-value">0%</span>
+                                <span class="donut-label">Độ chính xác tuyệt đối</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Thanh tiến trình + 4 KPI Cards -->
+                    <div class="stats-right">
+                        <div class="progress-panel">
+                            <div class="progress-top">
+                                <span class="progress-title">Tỷ lệ hoàn thành chính xác</span>
+                                <div class="progress-legend">
+                                    <span class="legend-good">100% Đúng (50)</span>
+                                    <span class="legend-bad">0% Sai (0)</span>
+                                </div>
+                            </div>
+                            <div class="progress-track">
+                                <div id="progressFill" class="progress-fill"></div>
+                            </div>
+                            <div class="progress-bottom">
+                                <span>0 câu</span>
+                                <span class="progress-pill">50 / 50 câu đúng</span>
+                                <span>50 câu</span>
+                            </div>
+                        </div>
+
+                        <div class="kpi-grid">
+                            <!-- KPI 1: Tổng số câu -->
+                            <div class="kpi-card">
+                                <span class="kpi-label">
+                                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"></path>
+                                    </svg>
+                                    Tổng số câu
+                                </span>
+                                <div class="kpi-value">50 <span class="kpi-unit">câu</span></div>
+                            </div>
+
+                            <!-- KPI 2: Số câu đúng -->
+                            <div class="kpi-card kpi-emerald">
+                                <span class="kpi-label">
+                                    <svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Số câu đúng
+                                </span>
+                                <div class="kpi-value">50 <span class="kpi-unit">câu</span></div>
+                            </div>
+
+                            <!-- KPI 3: Số câu sai -->
+                            <div class="kpi-card">
+                                <span class="kpi-label">
+                                    <svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                                    </svg>
+                                    Số câu sai
+                                </span>
+                                <div class="kpi-value">0 <span class="kpi-unit">câu</span></div>
+                            </div>
+
+                            <!-- KPI 4: Điểm số & Xếp loại -->
+                            <div class="kpi-card kpi-gold">
+                                <span class="kpi-label">
+                                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+                                    </svg>
+                                    Điểm số
+                                </span>
+                                <div class="kpi-value">10.00 <span class="kpi-unit">/ 10</span></div>
+                                <span class="kpi-sub">Xếp loại: Xuất sắc</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. KHU VỰC MINH CHỨNG KẾT QUẢ (EVIDENCE SECTION) -->
+            <section class="bento-card" aria-labelledby="evidence-heading">
+                <div class="evidence-header">
+                    <div>
+                        <h2 id="evidence-heading" class="section-title">
+                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            Minh chứng kết quả
+                        </h2>
+                        <p class="stats-sub">Xem bản mô phỏng chuẩn giao diện gốc hoặc tải ảnh chụp màn hình lên để đối chiếu.</p>
+                    </div>
+
+                    <div class="evidence-controls">
+                        <div class="mode-tabs" role="tablist" aria-label="Chế độ xem minh chứng">
+                            <button id="tabMock" class="mode-tab active" type="button" role="tab" aria-selected="true">Bản mô phỏng</button>
+                            <button id="tabImage" class="mode-tab" type="button" role="tab" aria-selected="false">Ảnh chụp gốc</button>
+                        </div>
+                    </div>
+                </div>
+
+                <input id="fileInput" type="file" accept="image/*">
+
+                <div class="evidence-stage">
+                    <!--
+                        ======================================================================
+                        HƯỚNG DẪN GẮN CỨNG ẢNH KHI TRIỂN KHAI LÊN GITHUB PAGES HOẶC NETLIFY:
+                        1. Đặt tệp "Screenshot (3)_2.png" cùng thư mục với tệp HTML này.
+                        2. Bỏ chú thích (uncomment) thẻ <img> bên dưới và thêm class "hidden"
+                           vào khối <div id="mockView">.
+                        ======================================================================
+                        <img src="Screenshot (3)_2.png" alt="Kết quả Bài tập 38 - Cao Trần Phong" style="width:100%; height:auto; display:block; cursor:zoom-in;" onclick="openLightbox(this.src)">
+                    -->
+
+                    <!-- CHẾ ĐỘ 1: BẢN MÔ PHỎNG CHUẨN TRANG LÀM BÀI GỐC -->
+                    <div id="mockView" class="browser-frame">
+                        <div class="browser-bar">
+                            <div class="browser-dots" aria-hidden="true">
+                                <span class="dot-red"></span>
+                                <span class="dot-yellow"></span>
+                                <span class="dot-green"></span>
+                            </div>
+                            <div class="browser-url">
+                                <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                                </svg>
+                                <span>ntan-tdt.github.io/ltw.vhu.io/tr_tonghop.html</span>
+                            </div>
+                        </div>
+
+                        <div class="quiz-mock-body">
+                            <div class="quiz-sheet">
+                                <!-- Câu 48 -->
+                                <div class="q-box">
+                                    <div class="q-title">48. alert(typeof null) ra gì?</div>
+                                    <ul class="q-options">
+                                        <li class="q-option selected"><span class="radio-dot"></span>object</li>
+                                        <li class="q-option"><span class="radio-dot"></span>null</li>
+                                        <li class="q-option"><span class="radio-dot"></span>undefined</li>
+                                        <li class="q-option"><span class="radio-dot"></span>string</li>
+                                    </ul>
+                                </div>
+
+                                <!-- Câu 49 -->
+                                <div class="q-box">
+                                    <div class="q-title">49. Để kiểm tra kiểu dữ liệu dùng từ khóa nào?</div>
+                                    <ul class="q-options">
+                                        <li class="q-option selected"><span class="radio-dot"></span>typeof</li>
+                                        <li class="q-option"><span class="radio-dot"></span>isType</li>
+                                        <li class="q-option"><span class="radio-dot"></span>checkType</li>
+                                        <li class="q-option"><span class="radio-dot"></span>datatype</li>
+                                    </ul>
+                                </div>
+
+                                <!-- Câu 50 -->
+                                <div class="q-box">
+                                    <div class="q-title">50. JS chạy trực tiếp ở đâu trong trình duyệt?</div>
+                                    <ul class="q-options">
+                                        <li class="q-option selected"><span class="radio-dot"></span>Phía client</li>
+                                        <li class="q-option"><span class="radio-dot"></span>Phía server</li>
+                                        <li class="q-option"><span class="radio-dot"></span>Proxy server</li>
+                                        <li class="q-option"><span class="radio-dot"></span>CSDL</li>
+                                    </ul>
+                                </div>
+
+                                <div class="mock-submit-wrap">
+                                    <span class="mock-submit-btn">Nộp bài và Xem điểm</span>
+                                </div>
+                            </div>
+
+                            <div class="mock-result-banner">
+                                Bạn đã trả lời đúng <strong>50</strong> trên tổng số <strong>50</strong> câu hỏi. Điểm của bạn: <strong>10.00</strong> / 10
+                            </div>
+
+                            <p class="mock-quiz-footer">
+                                © 2025 - Học phần Thiết kế Web &amp; Lập trình HTML - TanNQ@VHU - Đại học Văn Hiến
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- CHẾ ĐỘ 2: TẢI ẢNH CHỤP MÀN HÌNH GỐC -->
+                    <div id="imageView" class="upload-panel hidden">
+                        <!-- Khung kéo-thả khi chưa tải ảnh -->
+                        <div id="dropzone" class="dropzone">
+                            <div class="dropzone-icon">
+                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                                </svg>
+                            </div>
+                            <p class="dropzone-title">Tải lên hoặc kéo thả ảnh chụp màn hình gốc</p>
+                            <p class="dropzone-desc">
+                                Chọn tệp <code>Screenshot (3)_2.png</code> từ máy tính để hiển thị trực tiếp và lưu tạm trong trình duyệt.
+                            </p>
+                            <button id="selectFileBtn" class="btn btn-emerald" type="button" style="margin-top: 6px;">
+                                Chọn ảnh từ máy tính
+                            </button>
+                        </div>
+
+                        <!-- Khung xem trước ảnh đã tải -->
+                        <div id="uploadedPreview" class="uploaded-preview hidden">
+                            <div id="uploadedImgWrap" class="uploaded-img-wrap" title="Nhấn để phóng to toàn màn hình">
+                                <img id="uploadedImg" src="" alt="Ảnh chụp màn hình kết quả Bài tập 38">
+                            </div>
+                            <p id="uploadedFilename" class="uploaded-filename"></p>
+                            <div class="uploaded-actions">
+                                <button id="changeImgBtn" class="btn btn-emerald" type="button">Thay ảnh khác</button>
+                                <button id="resetMockBtn" class="btn btn-ghost" type="button">Xóa ảnh về mô phỏng</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 5. FOOTER -->
+        <footer class="footer">
+            <span>Môn Lập trình Web • Bài tập 38 - Trắc nghiệm Tổng hợp</span>
+            <span>Thực hiện bởi <strong>Cao Trần Phong</strong> (241A010549)</span>
+        </footer>
+    </div>
+
+    <!-- LIGHTBOX PHÓNG TO ẢNH -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+        <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Đóng">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+        <img id="lightboxImg" src="" alt="Phóng to ảnh kết quả">
+    </div>
+
+    <!-- THÔNG BÁO TOAST -->
+    <div id="toast" class="toast" role="status" aria-live="polite">
+        <svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span id="toastMessage">Đã sao chép đường dẫn!</span>
+    </div>
+
+    <script>
+        (function () {
+            const QUIZ_URL = 'https://ntan-tdt.github.io/ltw.vhu.io/tr_tonghop.html';
+            const THEME_KEY = 'bt38_bento_theme';
+            const IMG_DATA_KEY = 'bt38_bento_img_data';
+            const IMG_NAME_KEY = 'bt38_bento_img_name';
+
+            // DOM Elements
+            const themeToggle = document.getElementById('themeToggle');
+            const copyLinkBtn = document.getElementById('copyLinkBtn');
+            const donutProgress = document.getElementById('donutProgress');
+            const donutValue = document.getElementById('donutValue');
+            const progressFill = document.getElementById('progressFill');
+
+            const tabMock = document.getElementById('tabMock');
+            const tabImage = document.getElementById('tabImage');
+            const mockView = document.getElementById('mockView');
+            const imageView = document.getElementById('imageView');
+            const dropzone = document.getElementById('dropzone');
+            const fileInput = document.getElementById('fileInput');
+            const selectFileBtn = document.getElementById('selectFileBtn');
+            const uploadedPreview = document.getElementById('uploadedPreview');
+            const uploadedImgWrap = document.getElementById('uploadedImgWrap');
+            const uploadedImg = document.getElementById('uploadedImg');
+            const uploadedFilename = document.getElementById('uploadedFilename');
+            const changeImgBtn = document.getElementById('changeImgBtn');
+            const resetMockBtn = document.getElementById('resetMockBtn');
+
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            const lightboxClose = document.getElementById('lightboxClose');
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+
+            let toastTimer = null;
+
+            // =========================================================
+            // 1. TOAST NOTIFICATION
+            // =========================================================
+            function showToast(msg) {
+                toastMessage.textContent = msg;
+                toast.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+            }
+
+            // =========================================================
+            // 2. DARK MODE (toggle 'dark' trên body + lưu localStorage)
+            // =========================================================
+            try {
+                const savedTheme = localStorage.getItem(THEME_KEY);
+                const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                    document.body.classList.add('dark');
+                }
+            } catch (err) {}
+
+            themeToggle.addEventListener('click', () => {
+                const isDark = document.body.classList.toggle('dark');
+                try {
+                    localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+                } catch (err) {}
+            });
+
+            // =========================================================
+            // 3. SAO CHÉP ĐƯỜNG LINK LÀM BÀI
+            // =========================================================
+            copyLinkBtn.addEventListener('click', () => {
+                try {
+                    const temp = document.createElement('textarea');
+                    temp.value = QUIZ_URL;
+                    temp.style.position = 'fixed';
+                    temp.style.opacity = '0';
+                    document.body.appendChild(temp);
+                    temp.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(temp);
+                    showToast('Đã sao chép đường dẫn bài trắc nghiệm!');
+                } catch (err) {
+                    showToast('Không thể sao chép tự động, vui lòng sao chép thủ công.');
+                }
+            });
+
+            // =========================================================
+            // 4. HIỆU ỨNG CHẠY SỐ BIỂU ĐỒ DONUT & THANH TIẾN TRÌNH (0% -> 100%)
+            // =========================================================
+            function animateStats() {
+                const target = 100;
+                const circumference = 2 * Math.PI * 50; // r = 50 -> 314.16
+                const offset = circumference - (target / 100) * circumference;
+
+                requestAnimationFrame(() => {
+                    donutProgress.style.strokeDashoffset = offset;
+                    progressFill.style.width = target + '%';
+                });
+
+                const duration = 1250;
+                const start = performance.now();
+
+                function tick(now) {
+                    const elapsed = now - start;
+                    const p = Math.min(elapsed / duration, 1);
+                    const eased = 1 - Math.pow(1 - p, 3);
+                    donutValue.textContent = Math.round(eased * target) + '%';
+                    if (p < 1) requestAnimationFrame(tick);
+                }
+                requestAnimationFrame(tick);
+            }
+
+            window.addEventListener('load', animateStats);
+
+            // =========================================================
+            // 5. CHUYỂN ĐỔI CHẾ ĐỘ MINH CHỨNG & TẢI ẢNH
+            // =========================================================
+            function switchTab(mode) {
+                const isMock = mode === 'mock';
+                tabMock.classList.toggle('active', isMock);
+                tabMock.setAttribute('aria-selected', String(isMock));
+                tabImage.classList.toggle('active', !isMock);
+                tabImage.setAttribute('aria-selected', String(!isMock));
+
+                mockView.classList.toggle('hidden', !isMock);
+                imageView.classList.toggle('hidden', isMock);
+            }
+
+            tabMock.addEventListener('click', () => switchTab('mock'));
+            tabImage.addEventListener('click', () => switchTab('image'));
+
+            function renderUploadedImage(dataUrl, fileName) {
+                uploadedImg.src = dataUrl;
+                uploadedFilename.textContent = `Ảnh đã tải lên: ${fileName} • Nhấn vào ảnh để phóng to`;
+                dropzone.classList.add('hidden');
+                uploadedPreview.classList.remove('hidden');
+            }
+
+            function clearUploadedImage() {
+                uploadedImg.src = '';
+                uploadedFilename.textContent = '';
+                uploadedPreview.classList.add('hidden');
+                dropzone.classList.remove('hidden');
+                try {
+                    localStorage.removeItem(IMG_DATA_KEY);
+                    localStorage.removeItem(IMG_NAME_KEY);
+                } catch (err) {}
+            }
+
+            // Khôi phục ảnh đã lưu tạm (nếu có) nhưng vẫn giữ chế độ mô phỏng mặc định
+            try {
+                const savedData = localStorage.getItem(IMG_DATA_KEY);
+                const savedName = localStorage.getItem(IMG_NAME_KEY) || 'Screenshot (3)_2.png';
+                if (savedData) {
+                    renderUploadedImage(savedData, savedName);
+                }
+            } catch (err) {}
+
+            function handleFile(file) {
+                if (!file || !file.type.startsWith('image/')) {
+                    showToast('Vui lòng chọn tệp hình ảnh hợp lệ (.png, .jpg, .webp).');
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const dataUrl = e.target.result;
+                    renderUploadedImage(dataUrl, file.name);
+                    switchTab('image');
+                    showToast('Đã cập nhật ảnh chụp màn hình kết quả!');
+                    try {
+                        localStorage.setItem(IMG_DATA_KEY, dataUrl);
+                        localStorage.setItem(IMG_NAME_KEY, file.name);
+                    } catch (err) {}
+                };
+                reader.readAsDataURL(file);
+            }
+
+            selectFileBtn.addEventListener('click', () => fileInput.click());
+            changeImgBtn.addEventListener('click', () => fileInput.click());
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files && e.target.files[0]) {
+                    handleFile(e.target.files[0]);
+                }
+                fileInput.value = '';
+            });
+
+            resetMockBtn.addEventListener('click', () => {
+                clearUploadedImage();
+                switchTab('mock');
+                showToast('Đã xóa ảnh và quay về bản mô phỏng.');
+            });
+
+            // Kéo thả ảnh
+            ['dragenter', 'dragover'].forEach((evt) => {
+                dropzone.addEventListener(evt, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    dropzone.classList.add('drag-over');
+                });
+            });
+
+            ['dragleave', 'drop'].forEach((evt) => {
+                dropzone.addEventListener(evt, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    dropzone.classList.remove('drag-over');
+                });
+            });
+
+            dropzone.addEventListener('drop', (e) => {
+                if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+                    handleFile(e.dataTransfer.files[0]);
+                }
+            });
+
+            // =========================================================
+            // 6. LIGHTBOX XEM ẢNH TOÀN MÀN HÌNH
+            // =========================================================
+            window.openLightbox = function (src) {
+                if (!src) return;
+                lightboxImg.src = src;
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            };
+
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+
+            uploadedImgWrap.addEventListener('click', () => window.openLightbox(uploadedImg.src));
+            lightboxClose.addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) closeLightbox();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+            });
+        })();
+    </script>
+</body>
+</html>

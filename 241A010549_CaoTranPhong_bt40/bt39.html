@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài tập 39 — Tổng hợp Bài tập T4–T8 &amp; K4–K8 | Cao Trần Phong</title>
+  <style>
+    :root {
+      --bg-color: #F7F3EB;
+      --card-bg: #FFFDF9;
+      --surface-soft: #FAF7F0;
+      --text-main: #2C2420;
+      --text-muted: #6E6259;
+      --accent: #B84A39;
+      --accent-soft: rgba(184, 74, 57, 0.10);
+      --green: #3E6B52;
+      --green-soft: rgba(62, 107, 82, 0.12);
+      --border-color: #E5DCCB;
+      --shadow-sm: 0 4px 14px rgba(44, 36, 32, 0.06);
+      --shadow-md: 0 12px 32px rgba(44, 36, 32, 0.08);
+      --header-bg: rgba(255, 253, 249, 0.94);
+    }
+
+    body.dark {
+      --bg-color: #181412;
+      --card-bg: #231E1B;
+      --surface-soft: #2C2622;
+      --text-main: #F3ECE1;
+      --text-muted: #A69A8E;
+      --accent: #D96B52;
+      --accent-soft: rgba(217, 107, 82, 0.16);
+      --green: #68A382;
+      --green-soft: rgba(104, 163, 130, 0.16);
+      --border-color: #38302A;
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --header-bg: rgba(35, 30, 27, 0.94);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+      width: 100%;
+    }
+
+    /* ---------------- Header & Dropdown Menu ---------------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background-color: var(--header-bg);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 72px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background-color: var(--text-main);
+      color: var(--bg-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      position: relative;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 16.5px;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border-color);
+      background-color: var(--surface-soft);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-btn:hover,
+    .dropdown.open .nav-btn {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 260px;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: var(--shadow-md);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 80;
+    }
+
+    .dropdown:hover .dropdown-menu,
+    .dropdown.open .dropdown-menu {
+      display: flex;
+    }
+
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .dropdown-item:hover {
+      background-color: var(--surface-soft);
+      color: var(--accent);
+    }
+
+    .dropdown-code {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .code-t { background-color: var(--green-soft); color: var(--green); }
+    .code-k { background-color: var(--accent-soft); color: var(--accent); }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      background-color: var(--text-main);
+      color: var(--bg-color);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.3s ease;
+    }
+
+    .theme-toggle:active { transform: scale(0.96); }
+
+    .mobile-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background-color: var(--surface-soft);
+      color: var(--text-main);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    /* ---------------- Hero Profile Banner ---------------- */
+    main {
+      flex: 1;
+      padding: 32px 0 56px;
+    }
+
+    .profile-hero {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 34px 36px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 26px;
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .profile-hero h1 {
+      font-size: clamp(26px, 3.4vw, 38px);
+      line-height: 1.2;
+      letter-spacing: -0.4px;
+      margin-bottom: 10px;
+    }
+
+    .profile-hero p {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      max-width: 560px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .meta-chip {
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border-color);
+      border-radius: 11px;
+      padding: 8px 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .meta-chip strong {
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stats-card {
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .stat-box {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* ---------------- Quick Filter & Search Bar ---------------- */
+    .control-bar {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      border: 1px solid var(--border-color);
+      background-color: var(--surface-soft);
+      color: var(--text-muted);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--text-main);
+      color: var(--text-main);
+    }
+
+    .filter-pill.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFDF9;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      max-width: 340px;
+      background-color: var(--surface-soft);
+      border: 1.5px solid var(--border-color);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .search-box:focus { border-color: var(--text-main); }
+
+    /* ---------------- Exercise Sections & Cards ---------------- */
+    .group-section {
+      margin-bottom: 36px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .section-head h2 {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .section-sub {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .ex-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 24px;
+      text-decoration: none;
+      color: var(--text-main);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .ex-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+
+    .ex-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .ex-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .ex-file {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .ex-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .ex-card p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      flex: 1;
+      margin-bottom: 18px;
+    }
+
+    .ex-card code {
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-size: 12px;
+      color: var(--text-main);
+    }
+
+    .ex-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-color);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .ex-card:hover .ex-arrow {
+      transform: translateX(4px);
+    }
+
+    .ex-arrow {
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+
+    .empty-msg {
+      display: none;
+      text-align: center;
+      padding: 44px 20px;
+      background-color: var(--card-bg);
+      border: 1px dashed var(--border-color);
+      border-radius: 18px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    /* ---------------- Footer ---------------- */
+    .site-footer {
+      border-top: 1px solid var(--border-color);
+      background-color: var(--card-bg);
+      padding: 22px 0;
+      margin-top: auto;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* ---------------- Responsive ---------------- */
+    @media (max-width: 860px) {
+      .profile-hero { grid-template-columns: 1fr; padding: 26px 22px; }
+      .mobile-toggle { display: inline-flex; align-items: center; justify-content: center; }
+
+      .nav-bar {
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background-color: var(--card-bg);
+        border-bottom: 1px solid var(--border-color);
+        padding: 16px 20px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        box-shadow: var(--shadow-md);
+      }
+
+      .nav-bar.open { display: flex; }
+
+      .dropdown-menu {
+        position: static;
+        box-shadow: none;
+        margin-top: 6px;
+        border-style: dashed;
+      }
+
+      .nav-btn { justify-content: space-between; width: 100%; }
+      .theme-toggle { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="bt39.html" class="brand">
+        <span class="brand-mark">39</span>
+        <div class="brand-text">
+          <strong>Cao Trần Phong</strong>
+          <span>MSSV: 241A010549 • Bài tập 39</span>
+        </div>
+      </a>
+
+      <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Mở menu">☰</button>
+
+      <nav class="nav-bar" id="navBar" aria-label="Menu bài tập">
+        <!-- Menu Nhóm T4 - T8 -->
+        <div class="dropdown">
+          <button class="nav-btn" type="button">Nhóm T4 – T8 ▾</button>
+          <div class="dropdown-menu">
+            <a class="dropdown-item" href="exercises/t4-dark-mode.html">
+              <span>Chuyển đổi Dark Mode</span>
+              <span class="dropdown-code code-t">T4</span>
+            </a>
+            <a class="dropdown-item" href="exercises/t5-countdown.html">
+              <span>Đồng hồ đếm ngược</span>
+              <span class="dropdown-code code-t">T5</span>
+            </a>
+            <a class="dropdown-item" href="exercises/t6-even-odd.html">
+              <span>Kiểm tra số chẵn / lẻ</span>
+              <span class="dropdown-code code-t">T6</span>
+            </a>
+            <a class="dropdown-item" href="exercises/t7-array-sum.html">
+              <span>Tính tổng mảng</span>
+              <span class="dropdown-code code-t">T7</span>
+            </a>
+            <a class="dropdown-item" href="exercises/t8-multiplication-table.html">
+              <span>Tạo bảng cửu chương</span>
+              <span class="dropdown-code code-t">T8</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Menu Nhóm K4 - K8 -->
+        <div class="dropdown">
+          <button class="nav-btn" type="button">Nhóm K4 – K8 ▾</button>
+          <div class="dropdown-menu">
+            <a class="dropdown-item" href="exercises/k4-pagination.html">
+              <span>Phân trang danh sách</span>
+              <span class="dropdown-code code-k">K4</span>
+            </a>
+            <a class="dropdown-item" href="exercises/k5-drag-drop.html">
+              <span>Kéo thả (Drag and Drop)</span>
+              <span class="dropdown-code code-k">K5</span>
+            </a>
+            <a class="dropdown-item" href="exercises/k6-keyboard.html">
+              <span>Sự kiện bàn phím</span>
+              <span class="dropdown-code code-k">K6</span>
+            </a>
+            <a class="dropdown-item" href="exercises/k7-parallax.html">
+              <span>Hiệu ứng Parallax Scrolling</span>
+              <span class="dropdown-code code-k">K7</span>
+            </a>
+            <a class="dropdown-item" href="exercises/k8-bmi.html">
+              <span>Tính chỉ số BMI &amp; Phân loại</span>
+              <span class="dropdown-code code-k">K8</span>
+            </a>
+          </div>
+        </div>
+
+                <a class="nav-btn" href="index.html" style="border-color:var(--accent);color:var(--accent);">← ClinicCare</a>
+        <a class="nav-btn" href="bt37.html">Bài 37</a>
+        <a class="nav-btn" href="bt38.html">Bài 38</a>
+
+        <button class="theme-toggle" id="themeToggle" type="button">
+          <span id="themeIcon">☾</span>
+          <span id="themeText">Chế độ tối</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hồ sơ sinh viên -->
+    <section class="profile-hero">
+      <div>
+        <span class="badge">Bài tập 39 • Trang chủ Tổng hợp</span>
+        <h1>Cao Trần Phong</h1>
+        <p>
+          Trang chủ tổng hợp toàn bộ bài tập thực hành Lập trình Web theo phong cách <strong>Warm Editorial</strong>. Nhấn vào từng thẻ bên dưới hoặc chọn trực tiếp trên thanh menu để mở từng bài tập.
+        </p>
+        <div class="meta-row">
+          <div class="meta-chip">Họ tên: <strong>Cao Trần Phong</strong></div>
+          <div class="meta-chip">MSSV: <strong>241A010549</strong></div>
+          <div class="meta-chip">Khoa: <strong>Công nghệ Thông tin</strong></div>
+        </div>
+      </div>
+
+      <div class="stats-card">
+        <div class="stat-box">
+          <div class="stat-num" style="color:var(--green);">05</div>
+          <div class="stat-label">Bài tập T4 – T8</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" style="color:var(--accent);">05</div>
+          <div class="stat-label">Bài tập K4 – K8</div>
+        </div>
+        <div class="stat-box" style="grid-column:1 / -1;">
+          <div class="stat-num">10 / 10</div>
+          <div class="stat-label">Liên kết hoạt động đầy đủ</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bộ lọc & Tìm kiếm nhanh -->
+    <div class="control-bar">
+      <div class="filter-pills" id="filterPills">
+        <button type="button" class="filter-pill active" data-filter="all">Tất cả (10)</button>
+        <button type="button" class="filter-pill" data-filter="group-t">Nhóm T (T4 – T8)</button>
+        <button type="button" class="filter-pill" data-filter="group-k">Nhóm K (K4 – K8)</button>
+      </div>
+      <input
+        type="search"
+        id="searchInput"
+        class="search-box"
+        placeholder="Tìm tên bài hoặc kỹ thuật (vd: BMI, Dark Mode, Parallax)..."
+        autocomplete="off"
+      >
+    </div>
+
+    <!-- Nhóm T4 - T8 -->
+    <section class="group-section" data-group="group-t">
+      <div class="section-head">
+        <div>
+          <span class="badge" style="background:var(--green-soft);color:var(--green);">Nhóm T • JavaScript &amp; DOM Cơ bản</span>
+          <h2>Bài tập T4 – T8</h2>
+        </div>
+        <span class="section-sub">5 bài tập nền tảng xử lý DOM, Timer, Mảng &amp; Vòng lặp</span>
+      </div>
+
+      <div class="card-grid">
+        <a class="ex-card" href="exercises/t4-dark-mode.html" data-keywords="t4 dark mode classlist toggle theme sang toi">
+          <div class="ex-top">
+            <span class="ex-tag code-t">Bài tập T4</span>
+            <span class="ex-file">t4-dark-mode.html</span>
+          </div>
+          <h3>Chuyển đổi Dark Mode</h3>
+          <p>Dùng <code>classList.toggle("dark")</code> trên thẻ <code>&lt;body&gt;</code> kết hợp biến CSS Warm Editorial chuyển mượt giữa giấy kem và nâu than.</p>
+          <div class="ex-footer">
+            <span>Mở bài tập T4</span>
+            <span class="ex-arrow">→</span>
+          </div>
+        </a>
+
+        <a class="ex-card" href="exercises/t5-countdown.html" data-keywords="t5 dong ho dem nguoc countdown setinterval clearinterval svg">
+          <div class="ex-top">
+            <span class="ex-tag code-t">Bài tập T5</span>
+            <span class="ex-file">t5-countdown.html</span>
+          </div>
+          <h3>Đồng hồ đếm ngược</h3>
+          <p>Đếm ngược từ 10 giây về 0 bằng <code>setInterval()</code> &amp; <code>clearInterval()</code> kèm vòng tròn tiến độ SVG và cảnh báo 3 giây cuối.</p>
+          <div class="ex-footer">
+            <span>Mở bài tập T5</span>
+            <span class="ex-arrow">→</span>
+          </div>
+        </a>
+
+        <a class="ex-card" href="exercises/t6-even-odd.html" data-keywords="t6 kiem tra so chan le even odd integer">
+          <div class="ex-top">
+            <span class="ex-tag code-t">Bài tập T6</span>
+            <span class="ex-file">t6-even-odd.html</span>
+          </div>
+          <h3>Kiểm tra số chẵn / lẻ</h3>
+          <p>Phân loại số nguyên chẵn lẻ bằng phép chia dư, bắt lỗi số thập phân với <code>Number.isInteger()</code> và hỗ trợ nhấn phím Enter.</p>
+          <div class="ex-footer">
+            <span>Mở bài tập T6</span>
+            <span class="ex-arrow">→</span>
+          </div>
+        </a>
+
+        <a class="ex-card" href="exercises/t7-array-sum.html" data-keywords="t7 tinh tong mang array sum reduce">
+          <div class="ex-top">
+            <span class="ex-tag code-t">Bài tập T7</span>
+            <span class="ex-file">t7-array-sum.html</span>
+          </div>
+          <h3>Tính tổng mảng</h3>
+          <p>Khai báo mảng <code>[1, 5, 10, 2]</code>, tính tổng bằng <code>reduce()</code>, hiển thị rõ từng phần tử kèm chỉ số và cho phép thêm/xóa trực tiếp.</p>
+          <div class="ex-footer">
+            <span>Mở bài tập T7</span>
+            <span class="ex-arrow">→</span>
+          </div>
+        </a>
+
+        <a class="ex-card" href="exercises/t8-multiplication-table.html" data-keywords="t8 bang cuu chuong multiplication table for loop so 7">
+          <div class="ex-top">
+            <span class="ex-tag code-t">Bài tập T8</span>
+            <span class="ex-file">t8-multiplication-table.html</span>
+          </div>
+          <h3>Tạo bảng cửu chương</h3>
+          <p>Hiển thị bảng cửu chương số 7 trong thẻ <code>&lt;div&gt;</code> bằng vòng lặp <code>for</code> theo lưới 2 cột kèm thanh chọn nhanh bảng 2–9.</p>
+          <div class="ex-footer">
+            <span>Mở bài tập T8</span>
+            <span class="ex-arrow">→</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Nhóm K4 - K8 -->
+    <section class="group-section" data-group="group-k">
+      <div class="section-head">
+        <div>
+          <span class="badge">Nhóm K • Tương tác &amp; Hiệu ứng Nâng cao</span>
+          <h2>Bài tập K4 – K8</h2>
+        </div>
+        <span class="section-sub">5 bài tập phân trang, kéo thả, sự kiện phím, thị sai &amp; tính BMI</span>
+      </div>
+
+      <div class="card-grid">
+        <a class="ex-card" href="exercises/k4-pagination.html" data-keywords="k4 phan trang danh sach pagination 50 muc slice">
+          <div class="ex-top">
+            <span class="ex-tag code-k">Bài tập K4</span>
+            <span class="ex-file">k4-pagination.html</span>
+          </div>
+          <h3>Phân Trang Danh Sách</h3>
+          <p>Quản lý 50 mục dữ liệu, cắt 10 mục mỗi trang bằng <code>slice()</code> với thanh chuyển trang 1–5 và hiển thị phạm vi hiện tại.</p>
+          <div class="ex-footer">
+            <span>Mở bài tập K4</span>
+            <span class="ex-arrow">→</span>
+          </div>
+        </a>
+
+        <a class="ex-card" href="exercises/k5-drag-drop.html" data-keywords="k5 keo tha drag and drop mousedown mousemove mouseup">
+          <div class="ex-top">
+            <span class="ex-tag code-k">Bài tập K5</span>
+            <span class="ex-file">k5-drag-drop.html</span>
+          </div>
+          <h3>Kéo Thả (Drag and Drop)</h3>
+          <p>Kéo thả thẻ <code>&lt;div&gt;</code> tự do qua sự kiện <code>mousedown</code>, <code>mousemove</code>, <code>mouseup</code> kèm tọa độ X/Y và giới hạn biên màn hình.</p>
+          <div class="ex-footer">
+            <span>Mở bài tập K5</span>
+            <span class="ex-arrow">→</span>
+          </div>
+        </a>
+
+        <a class="ex-card" href="exercises/k6-keyboard.html" data-keywords="k6 su kien ban phim keydown arrowup arrowdown mui ten">
+          <div class="ex-top">
+            <span class="ex-tag code-k">Bài tập K6</span>
+            <span class="ex-file">k6-keyboard.html</span>
+          </div>
+          <h3>Xử Lý Sự Kiện Bàn Phím</h3>
+          <p>Lắng nghe <code>keydown</code> phím mũi tên Lên/Xuống dịch chuyển khối trên trục ray dọc, có phím ảo đồng bộ và chặn cuộn trang.</p>
+          <div class="ex-footer">
+            <span>Mở bài tập K6</span>
+            <span class="ex-arrow">→</span>
+          </div>
+        </a>
+
+        <a class="ex-card" href="exercises/k7-parallax.html" data-keywords="k7 hieu ung parallax scrolling thi sai scroll">
+          <div class="ex-top">
+            <span class="ex-tag code-k">Bài tập K7</span>
+            <span class="ex-file">k7-parallax.html</span>
+          </div>
+          <h3>Hiệu Ứng Parallax Scrolling</h3>
+          <p>Thay đổi tốc độ cuộn ảnh nền bằng JavaScript tối ưu <code>requestAnimationFrame()</code>, hiển thị độ lệch và cho chỉnh tốc độ 0.2x–0.6x.</p>
+          <div class="ex-footer">
+            <span>Mở bài tập K7</span>
+            <span class="ex-arrow">→</span>
+          </div>
+        </a>
+
+        <a class="ex-card" href="exercises/k8-bmi.html" data-keywords="k8 chi so bmi phan loai thieu can binh thuong thua can">
+          <div class="ex-top">
+            <span class="ex-tag code-k">Bài tập K8</span>
+            <span class="ex-file">k8-bmi.html</span>
+          </div>
+          <h3>Tính Chỉ Số BMI &amp; Phân Loại</h3>
+          <p>Tính chỉ số BMI từ cân nặng (kg) và chiều cao (m), phân loại Thiếu cân / Bình thường / Thừa cân kèm thước đo con trỏ trượt trực quan.</p>
+          <div class="ex-footer">
+            <span>Mở bài tập K8</span>
+            <span class="ex-arrow">→</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <div class="empty-msg" id="emptyMsg">
+      Không tìm thấy bài tập phù hợp với từ khóa bạn nhập.
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Bài tập 39</strong> — Cao Trần Phong (MSSV: 241A010549) • Khoa Công nghệ Thông tin</div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;"><a href="index.html" style="color:var(--accent);font-weight:700;text-decoration:none;">ClinicCare (Bài 40)</a><a href="bt37.html" style="color:var(--text-main);font-weight:600;text-decoration:none;">Bài tập 37</a><a href="bt38.html" style="color:var(--text-main);font-weight:600;text-decoration:none;">Bài tập 38</a></div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu & Dropdown click toggle
+    const mobileToggle = document.getElementById("mobileToggle");
+    const navBar = document.getElementById("navBar");
+    mobileToggle.addEventListener("click", () => navBar.classList.toggle("open"));
+
+    document.querySelectorAll(".dropdown > .nav-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const parent = btn.parentElement;
+        const wasOpen = parent.classList.contains("open");
+        document.querySelectorAll(".dropdown").forEach((d) => d.classList.remove("open"));
+        if (!wasOpen) parent.classList.add("open");
+      });
+    });
+
+    document.addEventListener("click", () => {
+      document.querySelectorAll(".dropdown").forEach((d) => d.classList.remove("open"));
+    });
+
+    // Dark Mode toggle (đồng bộ tông Warm Editorial)
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeText = document.getElementById("themeText");
+
+    function applyTheme(isDark) {
+      document.body.classList.toggle("dark", isDark);
+      themeIcon.textContent = isDark ? "☀" : "☾";
+      themeText.textContent = isDark ? "Chế độ sáng" : "Chế độ tối";
+    }
+
+    if (localStorage.getItem("bt39_theme") === "dark") {
+      applyTheme(true);
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const nextDark = !document.body.classList.contains("dark");
+      applyTheme(nextDark);
+      localStorage.setItem("bt39_theme", nextDark ? "dark" : "light");
+    });
+
+    // Lọc theo nhóm & Tìm kiếm nhanh
+    const filterPills = document.querySelectorAll("#filterPills .filter-pill");
+    const searchInput = document.getElementById("searchInput");
+    const groupSections = document.querySelectorAll(".group-section");
+    const emptyMsg = document.getElementById("emptyMsg");
+    let currentFilter = "all";
+
+    function updateVisibility() {
+      const q = searchInput.value.trim().toLowerCase();
+      let visibleCards = 0;
+
+      groupSections.forEach((section) => {
+        const groupMatch = currentFilter === "all" || section.dataset.group === currentFilter;
+        const cards = section.querySelectorAll(".ex-card");
+        let sectionVisible = 0;
+
+        cards.forEach((card) => {
+          const text = (card.textContent + " " + (card.dataset.keywords || "")).toLowerCase();
+          const show = groupMatch && (!q || text.includes(q));
+          card.style.display = show ? "flex" : "none";
+          if (show) {
+            sectionVisible++;
+            visibleCards++;
+          }
+        });
+
+        section.style.display = sectionVisible > 0 ? "block" : "none";
+      });
+
+      emptyMsg.style.display = visibleCards === 0 ? "block" : "none";
+    }
+
+    filterPills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        filterPills.forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        currentFilter = pill.dataset.filter;
+        updateVisibility();
+      });
+    });
+
+    searchInput.addEventListener("input", updateVisibility);
+  </script>
+</body>
+</html>

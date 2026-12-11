@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài tập T4 - Chuyển đổi Dark Mode</title>
+  <style>
+    :root {
+      --bg-color: #F7F3EB;
+      --card-bg: #FFFDF9;
+      --text-main: #2C2420;
+      --text-muted: #6E6259;
+      --accent: #B84A39;
+      --border-color: #E5DCCB;
+      --shadow: 0 12px 32px rgba(44, 36, 32, 0.08);
+    }
+    body.dark {
+      --bg-color: #181412;
+      --card-bg: #231E1B;
+      --text-main: #F3ECE1;
+      --text-muted: #A69A8E;
+      --accent: #D96B52;
+      --border-color: #362E29;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      transition: background-color 0.45s cubic-bezier(0.4, 0, 0.2, 1), color 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    body.dark .back-home-link {
+      background: #231E1B !important;
+      color: #F3ECE1 !important;
+      border-color: #362E29 !important;
+    }
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 40px 36px;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: var(--shadow);
+      transition: background-color 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
+    }
+    .badge {
+      display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 14px;
+    }
+    h1 { font-size: 26px; font-weight: 700; line-height: 1.3; margin-bottom: 12px; }
+    p { font-size: 15px; line-height: 1.6; color: var(--text-muted); margin-bottom: 32px; }
+    .divider { height: 1px; background-color: var(--border-color); margin-bottom: 24px; transition: background-color 0.45s ease; }
+    .control-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .status-text { font-size: 14px; font-weight: 600; }
+    .theme-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background-color: var(--text-main); color: var(--bg-color);
+      border: none; border-radius: 999px; padding: 10px 20px;
+      font-size: 14px; font-weight: 600; cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.35s ease, color 0.35s ease;
+    }
+    .theme-btn:hover { transform: translateY(-2px); }
+    .theme-btn:active { transform: scale(0.96); }
+    .icon { display: inline-block; font-size: 16px; transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    body.dark .icon { transform: rotate(360deg); }
+  </style>
+</head>
+<body>
+  <a href="../bt39.html" class="back-home-link" style="position:fixed;top:16px;left:16px;z-index:999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#FFFDF9;color:#2C2420;border:1px solid #E5DCCB;text-decoration:none;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;font-weight:600;box-shadow:0 6px 18px rgba(44,36,32,0.08);transition:transform 0.15s ease;">← Trang chủ (BT39)</a>
+  <main class="card">
+    <span class="badge">Bài tập T4</span>
+    <h1>Không gian hiển thị</h1>
+    <p>Trải nghiệm chuyển đổi giữa sắc giấy kem ban ngày và tông nâu than dịu mắt vào ban đêm chỉ với một thao tác chạm.</p>
+    <div class="divider"></div>
+    <div class="control-row">
+      <span class="status-text" id="modeLabel">Chế độ: Sáng</span>
+      <button class="theme-btn" id="toggleBtn" type="button">
+        <span class="icon" id="modeIcon">☀</span>
+        <span id="btnText">Bật chế độ tối</span>
+      </button>
+    </div>
+  </main>
+  <script>
+    const toggleBtn = document.getElementById("toggleBtn");
+    const modeLabel = document.getElementById("modeLabel");
+    const btnText = document.getElementById("btnText");
+    const modeIcon = document.getElementById("modeIcon");
+
+    toggleBtn.addEventListener("click", () => {
+      const isDark = document.body.classList.toggle("dark");
+      if (isDark) {
+        modeLabel.textContent = "Chế độ: Tối";
+        btnText.textContent = "Bật chế độ sáng";
+        modeIcon.textContent = "☾";
+      } else {
+        modeLabel.textContent = "Chế độ: Sáng";
+        btnText.textContent = "Bật chế độ tối";
+        modeIcon.textContent = "☀";
+      }
+    });
+  </script>
+</body>
+</html>

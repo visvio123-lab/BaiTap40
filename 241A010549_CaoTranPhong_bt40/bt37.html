@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập 37 - Trắc nghiệm LTW 100 câu</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        wayground: {
+                            green: '#16a34a',
+                            red: '#dc2626',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom styles for Wayground-inspired grid background and smooth animations -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Họa tiết nền lưới ô vuông tinh tế (Light Mode) */
+        .bg-grid-pattern {
+            background-size: 28px 28px;
+            background-image: 
+                linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+        }
+
+        /* Họa tiết nền lưới ô vuông tinh tế (Dark Mode) */
+        .dark .bg-grid-pattern {
+            background-image: 
+                linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+        }
+
+        /* Nền lưới mô phỏng chuẩn màn hình gốc Wayground */
+        .wayground-mock-grid {
+            background-color: #ffffff;
+            background-size: 24px 24px;
+            background-image: 
+                linear-gradient(to right, #f1f5f9 1px, transparent 1px),
+                linear-gradient(to bottom, #f1f5f9 1px, transparent 1px);
+        }
+
+        /* Hiệu ứng vòng tròn SVG Donut */
+        .donut-ring-progress {
+            transition: stroke-dashoffset 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Hiệu ứng thanh tiến trình */
+        .progress-bar-fill {
+            transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 bg-grid-pattern min-h-screen transition-colors duration-300 antialiased selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300">
+    <!-- Thanh điều hướng liên kết về Hệ thống ClinicCare & Bài tập 39 -->
+    <div style="position:sticky;top:0;z-index:9999;background:rgba(255,253,249,0.95);backdrop-filter:blur(8px);border-bottom:1px solid #e2e8f0;padding:10px 16px;font-family:'Inter','Segoe UI',system-ui,sans-serif;">
+        <div style="max-width:1020px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+            <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;background:#2C2420;color:#F7F3EB;text-decoration:none;font-size:13px;font-weight:600;">← Quay lại ClinicCare (Bài 40)</a>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <a href="bt38.html" style="padding:6px 12px;border-radius:8px;border:1px solid #cbd5e1;background:#ffffff;color:#1e293b;text-decoration:none;font-size:12.5px;font-weight:600;">Bài tập 38</a>
+                <a href="bt39.html" style="padding:6px 12px;border-radius:8px;border:1px solid #B84A39;background:rgba(184,74,57,0.08);color:#B84A39;text-decoration:none;font-size:12.5px;font-weight:700;">Bài tập 39 (T4–T8 &amp; K4–K8)</a>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Thông báo Toast (thay thế alert) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-xl border border-slate-700/50 dark:border-slate-200 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <svg id="toast-icon" class="w-5 h-5 text-emerald-400 dark:text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span id="toast-message" class="text-sm font-medium">Đã sao chép đường dẫn!</span>
+    </div>
+
+    <!-- Container chính -->
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+        <!-- 1. PHẦN ĐẦU TRANG (HEADER) -->
+        <header class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-8">
+            <div class="space-y-3">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Lập trình Web • Wayground (Quizizz)
+                </div>
+                <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                    Bài tập 37 - Trắc nghiệm LTW 100 câu
+                </h1>
+                
+                <!-- Thẻ thông tin sinh viên -->
+                <div class="inline-flex flex-wrap items-center gap-x-3 gap-y-1.5 px-4 py-2 rounded-xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200/80 dark:border-slate-800 shadow-sm text-sm">
+                    <span class="font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                        </svg>
+                        Cao Trần Phong
+                    </span>
+                    <span class="text-slate-300 dark:text-slate-700 hidden sm:inline">|</span>
+                    <span class="text-slate-600 dark:text-slate-300 font-medium">
+                        MSSV: <span class="font-mono font-semibold text-slate-900 dark:text-white">241A010549</span>
+                    </span>
+                    <span class="text-slate-300 dark:text-slate-700 hidden sm:inline">|</span>
+                    <span class="text-slate-600 dark:text-slate-400">
+                        Khoa Công nghệ Thông tin
+                    </span>
+                </div>
+            </div>
+
+            <!-- Nút chuyển đổi Chế độ Sáng / Tối -->
+            <button id="theme-toggle" type="button" aria-label="Chuyển đổi chế độ Sáng / Tối"
+                class="self-end sm:self-start p-3 rounded-2xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-amber-300 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/50">
+                <!-- Icon Mặt trời (hiện ở Dark Mode) -->
+                <svg id="sun-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                </svg>
+                <!-- Icon Mặt trăng (hiện ở Light Mode) -->
+                <svg id="moon-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                </svg>
+            </button>
+        </header>
+
+        <!-- Bố cục Bento Grid chính -->
+        <main class="space-y-6">
+
+            <!-- 2. PHẦN YÊU CẦU BÀI TẬP -->
+            <section class="rounded-3xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200/80 dark:border-slate-800 shadow-sm p-6 sm:p-7 transition-colors">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+                    <div class="space-y-2.5 flex-1">
+                        <div class="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                            Yêu cầu bài tập
+                        </div>
+                        <p class="text-slate-700 dark:text-slate-200 font-medium leading-relaxed">
+                            Yêu cầu các bạn tham gia trắc nghiệm dùng link sau đây (đăng ký, đăng nhập và làm bài):
+                        </p>
+                        
+                        <!-- Link bài làm + Nút sao chép + Badge mã phòng -->
+                        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                            <a href="https://wayground.com/join?gc=499644" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 font-semibold text-sm hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition-colors break-all">
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                                </svg>
+                                https://wayground.com/join?gc=499644
+                            </a>
+
+                            <button id="copy-link-btn" type="button"
+                                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm transition-colors cursor-pointer">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                </svg>
+                                Sao chép link
+                            </button>
+
+                            <span class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-sm font-bold tracking-wider">
+                                <span class="text-xs font-normal opacity-75">Mã phòng:</span>
+                                499 644
+                            </span>
+                        </div>
+
+                        <p class="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1.5 pt-1">
+                            <svg class="w-4 h-4 text-amber-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            Chụp màn hình kết quả đưa vào mục này.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. PHẦN THỐNG KÊ KẾT QUẢ CHI TIẾT -->
+            <section class="rounded-3xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200/80 dark:border-slate-800 shadow-sm p-6 sm:p-8 transition-colors">
+                <!-- Tiêu đề khối thống kê -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 border-b border-slate-100 dark:border-slate-800">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                            Tóm tắt đánh giá của Cao
+                        </h2>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            Hoàn thành lúc: 08:35 AM • 11/12/2026
+                        </p>
+                    </div>
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-700 dark:text-slate-200 self-start sm:self-auto">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        Mã phòng: <span class="font-mono font-bold">499 644</span>
+                    </div>
+                </div>
+
+                <!-- Biểu đồ Donut + Thanh tiến trình Wayground -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center py-8">
+                    <!-- Cột trái: SVG Donut Chart -->
+                    <div class="lg:col-span-4 flex flex-col items-center justify-center">
+                        <div class="relative w-44 h-44 flex items-center justify-center">
+                            <svg class="w-full h-full -rotate-90 transform" viewBox="0 0 120 120">
+                                <!-- Vòng nền (11% Sai / Màu đỏ nhạt) -->
+                                <circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="12"
+                                    class="text-rose-100 dark:text-rose-950/60" />
+                                <!-- Vòng tiến độ (89% Đúng / Màu xanh lá) -->
+                                <circle id="donut-progress" cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="12"
+                                    stroke-linecap="round"
+                                    stroke-dasharray="314.16"
+                                    stroke-dashoffset="314.16"
+                                    class="text-emerald-500 dark:text-emerald-400 donut-ring-progress" />
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                                <span id="accuracy-counter" class="text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">0%</span>
+                                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-0.5">Chính xác</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cột phải: Thanh tiến trình Câu đúng & Ghi chú -->
+                    <div class="lg:col-span-8 space-y-6">
+                        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center gap-2">
+                                    <span class="font-bold text-slate-800 dark:text-slate-100">Câu đúng</span>
+                                    <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-slate-200 dark:bg-slate-700 text-[10px] font-bold text-slate-600 dark:text-slate-300" title="Tỷ lệ câu trả lời chính xác trên tổng số 100 câu hỏi">i</span>
+                                </div>
+                                <div class="flex items-center gap-3 text-xs font-semibold">
+                                    <span class="text-emerald-600 dark:text-emerald-400">89% Đúng</span>
+                                    <span class="text-rose-600 dark:text-rose-400">11% Sai</span>
+                                </div>
+                            </div>
+
+                            <!-- Thanh tiến trình xanh/đỏ phong cách Wayground -->
+                            <div class="relative h-4 w-full rounded-full bg-rose-500/90 dark:bg-rose-600/80 overflow-hidden shadow-inner flex items-center">
+                                <div id="wayground-bar" class="h-full bg-emerald-500 dark:bg-emerald-400 progress-bar-fill rounded-l-full" style="width: 0%;"></div>
+                            </div>
+
+                            <!-- Nhãn chỉ số nổi -->
+                            <div class="flex justify-between items-center mt-2.5 text-xs text-slate-500 dark:text-slate-400 font-medium">
+                                <span>0 câu</span>
+                                <span class="px-2.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-bold shadow-sm">
+                                    89 / 100 câu
+                                </span>
+                                <span>100 câu</span>
+                            </div>
+                        </div>
+
+                        <!-- 4 Thẻ KPI Cards -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+                            <!-- KPI 1: Tổng số câu -->
+                            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/50">
+                                <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Tổng số câu</div>
+                                <div class="text-2xl font-extrabold text-slate-900 dark:text-white">100 <span class="text-sm font-medium text-slate-500">câu</span></div>
+                            </div>
+
+                            <!-- KPI 2: Số câu đúng -->
+                            <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/50">
+                                <div class="flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400 mb-1">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Câu đúng
+                                </div>
+                                <div class="text-2xl font-extrabold text-emerald-700 dark:text-emerald-400">89 <span class="text-sm font-medium opacity-80">câu</span></div>
+                            </div>
+
+                            <!-- KPI 3: Số câu sai -->
+                            <div class="p-4 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/70 dark:border-rose-800/50">
+                                <div class="flex items-center gap-1.5 text-xs font-semibold text-rose-700 dark:text-rose-400 mb-1">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
+                                    </svg>
+                                    Câu sai
+                                </div>
+                                <div class="text-2xl font-extrabold text-rose-700 dark:text-rose-400">11 <span class="text-sm font-medium opacity-80">câu</span></div>
+                            </div>
+
+                            <!-- KPI 4: Điểm quy đổi -->
+                            <div class="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-800/50">
+                                <div class="text-xs font-semibold text-indigo-700 dark:text-indigo-300 mb-1">Điểm quy đổi</div>
+                                <div class="text-2xl font-extrabold text-indigo-700 dark:text-indigo-300">8.9<span class="text-sm font-medium opacity-75">/10</span></div>
+                                <div class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 mt-0.5">Xếp loại: Giỏi</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. PHẦN ẢNH CHỤP MÀN HÌNH KẾT QUẢ (MINH CHỨNG) -->
+            <section class="rounded-3xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200/80 dark:border-slate-800 shadow-sm p-6 sm:p-8 transition-colors">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                            <svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            Ảnh chụp màn hình kết quả (Minh chứng)
+                        </h2>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                            Mô phỏng giao diện gốc Wayground hoặc tải ảnh <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-xs font-mono">Screenshot (2).jpg</code> lên để đối chiếu.
+                        </p>
+                    </div>
+
+                    <!-- Các nút thao tác ảnh minh chứng -->
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <label for="screenshot-upload"
+                            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm cursor-pointer transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+                            </svg>
+                            Tải ảnh chụp gốc lên
+                        </label>
+                        <input id="screenshot-upload" type="file" accept="image/*" class="hidden">
+
+                        <button id="restore-mock-btn" type="button"
+                            class="hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm transition-colors cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                            </svg>
+                            Khôi phục mô phỏng
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Vùng chứa minh chứng (hỗ trợ kéo thả file ảnh) -->
+                <div id="drop-zone" class="relative rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-700 overflow-hidden transition-all">
+
+                    <!--
+                    ======================================================================
+                    HƯỚNG DẪN GẮN CỨNG ẢNH KHI ĐẨY LÊN GITHUB PAGES HOẶC NETLIFY:
+                    Nếu bạn muốn hiển thị trực tiếp ảnh chụp màn hình gốc mà không cần tải lên:
+                    1. Đặt tệp "Screenshot (2).jpg" cùng thư mục với tệp index.html này.
+                    2. Bỏ chú thích (uncomment) thẻ <img> bên dưới và thêm class "hidden"
+                       vào khối <div id="wayground-mock-view">.
+                    ======================================================================
+                    <img src="Screenshot (2).jpg" alt="Kết quả trắc nghiệm Wayground - Cao Trần Phong" class="w-full h-auto rounded-xl cursor-zoom-in" onclick="openLightbox(this.src)">
+                    -->
+
+                    <!-- CHẾ ĐỘ 1: GIAO DIỆN MÔ PHỎNG CHUẨN MÀN HÌNH GỐC WAYGROUND -->
+                    <div id="wayground-mock-view" class="wayground-mock-grid text-slate-800 select-none">
+                        <!-- Thanh trên cùng mô phỏng Wayground -->
+                        <div class="flex items-center justify-between px-4 sm:px-6 py-3 bg-white/95 border-b border-slate-200">
+                            <div class="w-8 h-8 rounded-lg border border-slate-200 flex items-center justify-center text-slate-500 text-sm font-bold">
+                                ✕
+                            </div>
+                            <div class="text-sm sm:text-base font-bold text-slate-800">
+                                Tóm tắt đánh giá của Cao
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm font-bold text-slate-700 shadow-xs">
+                                    499 644
+                                </span>
+                                <span class="w-8 h-8 rounded-lg border border-slate-200 hidden sm:flex items-center justify-center text-slate-500 text-xs">
+                                    ⛶
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Nội dung trung tâm mô phỏng Wayground -->
+                        <div class="py-12 sm:py-16 px-4 flex flex-col items-center justify-center gap-4">
+                            <!-- Card 1: Câu đúng 89% -->
+                            <div class="w-full max-w-md bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5">
+                                <div class="flex items-center gap-1.5 text-sm font-bold text-slate-800 mb-3.5">
+                                    <span>Câu đúng</span>
+                                    <span class="w-3.5 h-3.5 rounded-full border border-slate-300 text-[9px] text-slate-400 flex items-center justify-center">i</span>
+                                </div>
+                                <div class="relative flex items-center w-full h-3 rounded-full bg-red-600 overflow-visible">
+                                    <div class="h-full bg-emerald-500 rounded-l-full" style="width: 89%;"></div>
+                                    <span class="absolute left-[84%] -translate-x-1/2 px-1.5 py-0.5 rounded bg-white border border-slate-200 shadow-sm text-[10px] font-bold text-slate-800">
+                                        89%
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Card 2: Số liệu thống kê hiệu suất -->
+                            <div class="w-full max-w-md bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5">
+                                <div class="flex items-center justify-between mb-3.5">
+                                    <span class="text-sm font-bold text-slate-800">Số liệu thống kê hiệu suất</span>
+                                    <span class="text-xs font-medium text-slate-500">100 câu hỏi</span>
+                                </div>
+                                <div class="flex items-center gap-2.5">
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
+                                        <span>✓</span> 89 Câu đúng
+                                    </span>
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold">
+                                        <span>✕</span> 11 Sai
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Thanh trạng thái nhỏ phía dưới mô phỏng -->
+                        <div class="px-4 py-2 bg-slate-50/90 border-t border-slate-200/80 flex items-center justify-between text-[11px] text-slate-500">
+                            <span>wayground.com/join/game • Chế độ mô phỏng chuẩn</span>
+                            <span>08:35 AM • 11-Dec-26</span>
+                        </div>
+                    </div>
+
+                    <!-- CHẾ ĐỘ 2: HIỂN THỊ ẢNH THẬT NGƯỜI DÙNG TẢI LÊN -->
+                    <div id="uploaded-image-view" class="hidden bg-slate-100 dark:bg-slate-950 p-3 sm:p-4 text-center">
+                        <div class="relative inline-block group cursor-zoom-in" id="uploaded-img-wrapper">
+                            <img id="uploaded-img" src="" alt="Ảnh chụp màn hình kết quả Wayground" class="max-h-[540px] w-auto mx-auto rounded-xl shadow-md border border-slate-200 dark:border-slate-800">
+                            <div class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/20 transition-colors rounded-xl flex items-center justify-center">
+                                <span class="opacity-0 group-hover:opacity-100 transition-opacity px-3.5 py-2 rounded-xl bg-slate-900/85 text-white text-xs font-semibold flex items-center gap-1.5 shadow-lg">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
+                                    </svg>
+                                    Bấm để phóng to
+                                </span>
+                            </div>
+                        </div>
+                        <p id="uploaded-file-name" class="text-xs text-slate-500 dark:text-slate-400 mt-2.5 font-medium"></p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 5. CHÂN TRANG (FOOTER) -->
+        <footer class="mt-10 pt-6 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-slate-500 dark:text-slate-400">
+            <p class="font-medium">Môn Lập trình Web • Bài tập 37</p>
+            <p>Thực hiện bởi <span class="font-semibold text-slate-700 dark:text-slate-200">Cao Trần Phong</span> (241A010549)</p>
+        </footer>
+    </div>
+
+    <!-- MODAL LIGHTBOX PHÓNG TO ẢNH -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8">
+        <button id="close-lightbox" type="button" aria-label="Đóng xem phóng to"
+            class="absolute top-5 right-5 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+        <img id="lightbox-img" src="" alt="Phóng to ảnh kết quả" class="max-w-full max-h-[90vh] rounded-2xl shadow-2xl border border-white/10 object-contain">
+    </div>
+
+    <!-- JAVASCRIPT XỬ LÝ TƯƠNG TÁC -->
+    <script>
+        // ==========================================
+        // 1. CHUYỂN ĐỔI CHẾ ĐỘ SÁNG / TỐI (DARK MODE)
+        // ==========================================
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const sunIcon = document.getElementById('sun-icon');
+        const moonIcon = document.getElementById('moon-icon');
+        const htmlEl = document.documentElement;
+
+        function updateThemeIcons(isDark) {
+            if (isDark) {
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            } else {
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            }
+        }
+
+        // Khởi tạo theme theo localStorage hoặc cài đặt hệ thống
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+            htmlEl.classList.add('dark');
+            updateThemeIcons(true);
+        } else {
+            htmlEl.classList.remove('dark');
+            updateThemeIcons(false);
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            const isDark = htmlEl.classList.toggle('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            updateThemeIcons(isDark);
+        });
+
+        // ==========================================
+        // 2. HIỂN THỊ THÔNG BÁO TOAST (KHÔNG DÙNG ALERT)
+        // ==========================================
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 2800);
+        }
+
+        // ==========================================
+        // 3. SAO CHÉP ĐƯỜNG LINK BÀI TẬP
+        // ==========================================
+        const copyLinkBtn = document.getElementById('copy-link-btn');
+        const quizUrl = 'https://wayground.com/join?gc=499644';
+
+        copyLinkBtn.addEventListener('click', () => {
+            try {
+                // Sử dụng textarea ẩn + document.execCommand('copy') để tương thích tốt trong iFrame
+                const tempInput = document.createElement('textarea');
+                tempInput.value = quizUrl;
+                tempInput.style.position = 'fixed';
+                tempInput.style.opacity = '0';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast('Đã sao chép đường link trắc nghiệm!');
+            } catch (err) {
+                showToast('Không thể sao chép tự động, vui lòng copy thủ công.');
+            }
+        });
+
+        // ==========================================
+        // 4. HIỆU ỨNG CHẠY SỐ BIỂU ĐỒ DONUT & THANH TIẾN TRÌNH
+        // ==========================================
+        function animateStats() {
+            const targetPercent = 89;
+            const donutProgress = document.getElementById('donut-progress');
+            const counterEl = document.getElementById('accuracy-counter');
+            const waygroundBar = document.getElementById('wayground-bar');
+
+            // Chu vi hình tròn r = 50 -> 2 * PI * 50 ≈ 314.16
+            const circumference = 2 * Math.PI * 50;
+            const offset = circumference - (targetPercent / 100) * circumference;
+
+            // Kích hoạt animation SVG & Progress Bar sau khi DOM sẵn sàng
+            requestAnimationFrame(() => {
+                donutProgress.style.strokeDashoffset = offset;
+                waygroundBar.style.width = targetPercent + '%';
+            });
+
+            // Hiệu ứng đếm số từ 0% lên 89%
+            let current = 0;
+            const duration = 1200; // ms
+            const startTime = performance.now();
+
+            function updateCounter(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                // Ease out cubic
+                const eased = 1 - Math.pow(1 - progress, 3);
+                current = Math.round(eased * targetPercent);
+                counterEl.textContent = current + '%';
+
+                if (progress < 1) {
+                    requestAnimationFrame(updateCounter);
+                }
+            }
+            requestAnimationFrame(updateCounter);
+        }
+
+        window.addEventListener('load', animateStats);
+
+        // ==========================================
+        // 5. TẢI ẢNH MINH CHỨNG (CLICK / KÉO THẢ) & LIGHTBOX
+        // ==========================================
+        const fileInput = document.getElementById('screenshot-upload');
+        const dropZone = document.getElementById('drop-zone');
+        const mockView = document.getElementById('wayground-mock-view');
+        const uploadedView = document.getElementById('uploaded-image-view');
+        const uploadedImg = document.getElementById('uploaded-img');
+        const uploadedFileName = document.getElementById('uploaded-file-name');
+        const restoreMockBtn = document.getElementById('restore-mock-btn');
+
+        const lightboxModal = document.getElementById('lightbox-modal');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const closeLightboxBtn = document.getElementById('close-lightbox');
+
+        function handleImageFile(file) {
+            if (!file || !file.type.startsWith('image/')) {
+                showToast('Vui lòng chọn tệp hình ảnh hợp lệ (.jpg, .png, .webp).');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                uploadedImg.src = e.target.result;
+                uploadedFileName.textContent = `Ảnh đã tải lên: ${file.name}`;
+                mockView.classList.add('hidden');
+                uploadedView.classList.remove('hidden');
+                restoreMockBtn.classList.remove('hidden');
+                showToast('Đã cập nhật ảnh chụp màn hình kết quả!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) {
+                handleImageFile(e.target.files[0]);
+            }
+        });
+
+        // Hỗ trợ kéo thả ảnh vào khung
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('border-emerald-500', 'bg-emerald-50/40', 'dark:bg-emerald-950/20');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('border-emerald-500', 'bg-emerald-50/40', 'dark:bg-emerald-950/20');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('border-emerald-500', 'bg-emerald-50/40', 'dark:bg-emerald-950/20');
+            if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                handleImageFile(e.dataTransfer.files[0]);
+            }
+        });
+
+        // Khôi phục giao diện mô phỏng
+        restoreMockBtn.addEventListener('click', () => {
+            uploadedView.classList.add('hidden');
+            mockView.classList.remove('hidden');
+            restoreMockBtn.classList.add('hidden');
+            fileInput.value = '';
+            showToast('Đã khôi phục giao diện mô phỏng Wayground.');
+        });
+
+        // Mở Lightbox phóng to ảnh
+        function openLightbox(src) {
+            lightboxImg.src = src;
+            lightboxModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        document.getElementById('uploaded-img-wrapper').addEventListener('click', () => {
+            if (uploadedImg.src) {
+                openLightbox(uploadedImg.src);
+            }
+        });
+
+        function closeLightbox() {
+            lightboxModal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        closeLightboxBtn.addEventListener('click', closeLightbox);
+        lightboxModal.addEventListener('click', (e) => {
+            if (e.target === lightboxModal) closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !lightboxModal.classList.contains('hidden')) {
+                closeLightbox();
+            }
+        });
+    </script>
+</body>
+</html>

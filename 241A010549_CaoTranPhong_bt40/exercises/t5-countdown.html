@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài tập T5 - Đồng hồ đếm ngược</title>
+  <style>
+    :root {
+      --bg-color: #F7F3EB; --card-bg: #FFFDF9; --text-main: #2C2420;
+      --text-muted: #6E6259; --accent: #B84A39; --ring-track: #EAE2D3;
+      --border-color: #E5DCCB; --shadow: 0 12px 32px rgba(44, 36, 32, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-color); color: var(--text-main);
+      min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 24px;
+    }
+    .card {
+      background-color: var(--card-bg); border: 1px solid var(--border-color);
+      border-radius: 24px; padding: 40px 36px; max-width: 400px; width: 100%;
+      text-align: center; box-shadow: var(--shadow);
+    }
+    .badge { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    h1 { font-size: 24px; font-weight: 700; margin-bottom: 28px; }
+    .timer-wrapper { position: relative; width: 200px; height: 200px; margin: 0 auto 24px; display: flex; justify-content: center; align-items: center; }
+    .progress-ring { transform: rotate(-90deg); width: 200px; height: 200px; }
+    .ring-track { fill: none; stroke: var(--ring-track); stroke-width: 8; }
+    .ring-progress {
+      fill: none; stroke: var(--text-main); stroke-width: 8; stroke-linecap: round;
+      stroke-dasharray: 552.92; stroke-dashoffset: 0; transition: stroke-dashoffset 0.95s linear, stroke 0.3s ease;
+    }
+    .timer-display { position: absolute; display: flex; flex-direction: column; align-items: center; }
+    .time-number { font-size: 56px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; transition: color 0.3s ease, transform 0.2s ease; }
+    .time-unit { font-size: 13px; color: var(--text-muted); margin-top: 6px; letter-spacing: 0.5px; }
+    .is-urgent .ring-progress { stroke: var(--accent); }
+    .is-urgent .time-number { color: var(--accent); animation: pulse 0.8s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+    .status-msg { min-height: 22px; font-size: 14px; color: var(--text-muted); margin-bottom: 28px; font-weight: 500; }
+    .controls { display: flex; gap: 12px; justify-content: center; }
+    button { border: none; border-radius: 999px; padding: 12px 24px; font-size: 14px; font-weight: 600; cursor: pointer; transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.25s ease; }
+    button:active { transform: scale(0.96); }
+    .btn-primary { background-color: var(--text-main); color: var(--bg-color); flex: 1; }
+    .btn-primary:hover:not(:disabled) { background-color: var(--accent); }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-secondary { background-color: transparent; color: var(--text-main); border: 1px solid var(--border-color); }
+    .btn-secondary:hover { background-color: var(--ring-track); }
+  </style>
+</head>
+<body>
+  <a href="../bt39.html" class="back-home-link" style="position:fixed;top:16px;left:16px;z-index:999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#FFFDF9;color:#2C2420;border:1px solid #E5DCCB;text-decoration:none;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;font-weight:600;box-shadow:0 6px 18px rgba(44,36,32,0.08);transition:transform 0.15s ease;">← Trang chủ (BT39)</a>
+  <main class="card">
+    <span class="badge">Bài tập T5</span>
+    <h1>Đếm ngược thời gian</h1>
+    <div class="timer-wrapper" id="timerWrapper">
+      <svg class="progress-ring" viewBox="0 0 200 200">
+        <circle class="ring-track" cx="100" cy="100" r="88"></circle>
+        <circle class="ring-progress" id="ringProgress" cx="100" cy="100" r="88"></circle>
+      </svg>
+      <div class="timer-display">
+        <span class="time-number" id="timeDisplay">10</span>
+        <span class="time-unit">giây</span>
+      </div>
+    </div>
+    <p class="status-msg" id="statusMsg">Nhấn bắt đầu để kích hoạt bộ đếm</p>
+    <div class="controls">
+      <button class="btn-primary" id="startBtn" type="button">Bắt đầu</button>
+      <button class="btn-secondary" id="resetBtn" type="button">Đặt lại</button>
+    </div>
+  </main>
+  <script>
+    const TOTAL_TIME = 10;
+    const CIRCUMFERENCE = 2 * Math.PI * 88;
+    let timeLeft = TOTAL_TIME;
+    let timerId = null;
+
+    const timeDisplay = document.getElementById("timeDisplay");
+    const ringProgress = document.getElementById("ringProgress");
+    const timerWrapper = document.getElementById("timerWrapper");
+    const statusMsg = document.getElementById("statusMsg");
+    const startBtn = document.getElementById("startBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    function updateUI() {
+      timeDisplay.textContent = String(timeLeft).padStart(2, "0");
+      ringProgress.style.strokeDashoffset = CIRCUMFERENCE * (1 - timeLeft / TOTAL_TIME);
+      timerWrapper.classList.toggle("is-urgent", timeLeft <= 3 && timeLeft > 0);
+    }
+
+    function startCountdown() {
+      if (timeLeft === 0) { timeLeft = TOTAL_TIME; updateUI(); }
+      clearInterval(timerId);
+      startBtn.disabled = true;
+      statusMsg.textContent = "Đang đếm ngược...";
+      timerId = setInterval(() => {
+        timeLeft--;
+        updateUI();
+        if (timeLeft <= 0) {
+          clearInterval(timerId);
+          timerId = null;
+          startBtn.disabled = false;
+          startBtn.textContent = "Chạy lại";
+          statusMsg.textContent = "Hết giờ!";
+        }
+      }, 1000);
+    }
+
+    function resetCountdown() {
+      clearInterval(timerId);
+      timerId = null;
+      timeLeft = TOTAL_TIME;
+      startBtn.disabled = false;
+      startBtn.textContent = "Bắt đầu";
+      statusMsg.textContent = "Nhấn bắt đầu để kích hoạt bộ đếm";
+      updateUI();
+    }
+
+    startBtn.addEventListener("click", startCountdown);
+    resetBtn.addEventListener("click", resetCountdown);
+  </script>
+</body>
+</html>

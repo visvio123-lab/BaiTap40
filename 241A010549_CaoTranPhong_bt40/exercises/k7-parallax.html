@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài tập K7 - Hiệu Ứng Parallax Scrolling</title>
+  <style>
+    :root {
+      --bg-color: #F7F3EB; --card-bg: #FFFDF9; --text-main: #2C2420; --text-muted: #6E6259;
+      --accent: #B84A39; --surface-soft: #FAF7F0; --border-color: #E5DCCB; --shadow: 0 12px 32px rgba(44, 36, 32, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.65; overflow-x: hidden; }
+    .hud-bar {
+      position: fixed; top: 16px; right: 16px; z-index: 100;
+      background-color: rgba(255, 253, 249, 0.92); backdrop-filter: blur(8px);
+      border: 1px solid var(--border-color); border-radius: 16px; padding: 10px 14px;
+      box-shadow: var(--shadow); display: flex; align-items: center; gap: 14px; font-variant-numeric: tabular-nums;
+    }
+    .hud-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); display: block; }
+    .hud-value { font-size: 14px; font-weight: 700; color: var(--text-main); }
+    .speed-group { display: flex; gap: 4px; padding-left: 10px; border-left: 1px solid var(--border-color); }
+    .speed-btn { border: 1px solid var(--border-color); background: var(--surface-soft); color: var(--text-muted); border-radius: 8px; padding: 5px 9px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .speed-btn.active { background: var(--accent); border-color: var(--accent); color: #FFFDF9; }
+    .parallax-hero { position: relative; height: 85vh; min-height: 520px; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 24px; border-bottom: 1px solid var(--border-color); }
+    .parallax-bg { position: absolute; inset: -15% 0; background-size: cover; background-position: center; will-change: transform; z-index: 1; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%232C2420'/%3E%3Cstop offset='55%25' stop-color='%23593A2E'/%3E%3Cstop offset='100%25' stop-color='%23B84A39'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1440' height='900' fill='url(%23sky)'/%3E%3Ccircle cx='1060' cy='250' r='92' fill='%23F7F3EB' fill-opacity='0.88'/%3E%3Cpath d='M0 520 Q 260 390 540 490 T 1120 440 T 1440 500 L 1440 900 L 0 900 Z' fill='%233E2B24'/%3E%3Cpath d='M0 640 Q 340 520 720 620 T 1440 570 L 1440 900 L 0 900 Z' fill='%23261C18'/%3E%3Cpath d='M0 760 Q 420 680 860 750 T 1440 710 L 1440 900 L 0 900 Z' fill='%23181210'/%3E%3C/svg%3E"); }
+    .parallax-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(24,18,16,0.2), rgba(24,18,16,0.55)); z-index: 2; }
+    .hero-content { position: relative; z-index: 3; max-width: 640px; text-align: center; color: #FFFDF9; }
+    .badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; background: rgba(184,74,57,0.85); padding: 6px 14px; border-radius: 999px; margin-bottom: 18px; }
+    .hero-content h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.15; margin-bottom: 16px; }
+    .hero-content p { font-size: 16px; color: rgba(247,243,235,0.88); margin-bottom: 24px; }
+    .content-section { max-width: 760px; margin: 0 auto; padding: 72px 24px; }
+    .section-tag { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+    .content-section h2 { font-size: 28px; margin-bottom: 14px; }
+    .content-section p { color: var(--text-muted); margin-bottom: 18px; }
+    .info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 28px; }
+    .info-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 18px; padding: 22px; box-shadow: var(--shadow); }
+    .info-card h3 { font-size: 16px; margin-bottom: 8px; }
+    .info-card p { font-size: 14px; margin-bottom: 0; }
+    .parallax-banner { position: relative; height: 55vh; min-height: 360px; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 24px; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
+    .parallax-banner .parallax-bg { inset: -25% 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 700' preserveAspectRatio='xMidYMid slice'%3E%3Crect width='1440' height='700' fill='%23231C19'/%3E%3Ccircle cx='320' cy='210' r='160' fill='%23B84A39' fill-opacity='0.22'/%3E%3Ccircle cx='1120' cy='460' r='220' fill='%23E5DCCB' fill-opacity='0.08'/%3E%3Cpath d='M0 440 C 320 340, 560 520, 940 410 C 1180 340, 1340 430, 1440 390 L 1440 700 L 0 700 Z' fill='%23332823'/%3E%3Cpath d='M0 540 C 400 460, 780 610, 1440 490 L 1440 700 L 0 700 Z' fill='%23181210'/%3E%3C/svg%3E"); }
+    .banner-card { position: relative; z-index: 3; background: rgba(255,253,249,0.94); border: 1px solid var(--border-color); border-radius: 20px; padding: 32px 36px; max-width: 520px; text-align: center; box-shadow: var(--shadow); }
+    footer { text-align: center; padding: 36px 24px 64px; font-size: 13px; color: var(--text-muted); }
+    @media (max-width: 640px) { .hud-bar { top: 64px; left: 16px; right: 16px; justify-content: space-between; } .info-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <a href="../bt39.html" class="back-home-link" style="position:fixed;top:16px;left:16px;z-index:999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#FFFDF9;color:#2C2420;border:1px solid #E5DCCB;text-decoration:none;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;font-weight:600;box-shadow:0 6px 18px rgba(44,36,32,0.08);transition:transform 0.15s ease;">← Trang chủ (BT39)</a>
+  <aside class="hud-bar" aria-label="Thông số Parallax">
+    <div><span class="hud-label">Scroll Y</span><span class="hud-value" id="scrollVal">0px</span></div>
+    <div><span class="hud-label">Nền dịch</span><span class="hud-value" style="color:var(--accent);" id="offsetVal">0px</span></div>
+    <div class="speed-group">
+      <button class="speed-btn" data-speed="0.2" type="button">0.2x</button>
+      <button class="speed-btn active" data-speed="0.4" type="button">0.4x</button>
+      <button class="speed-btn" data-speed="0.6" type="button">0.6x</button>
+    </div>
+  </aside>
+
+  <header class="parallax-hero">
+    <div class="parallax-bg" id="heroBg"></div>
+    <div class="parallax-overlay"></div>
+    <div class="hero-content">
+      <span class="badge">Bài tập K7</span>
+      <h1>Hiệu ứng Parallax Scrolling</h1>
+      <p>Cuộn trang xuống dưới để quan sát lớp ảnh nền di chuyển chậm hơn lớp nội dung, tạo chiều sâu thị giác bằng JavaScript.</p>
+      <span style="font-size:13px;font-weight:600;opacity:0.85;">↓ Cuộn xuống để trải nghiệm</span>
+    </div>
+  </header>
+
+  <section class="content-section">
+    <div class="section-tag">Cơ chế hoạt động</div>
+    <h2>Chênh lệch tốc độ giữa nền và nội dung</h2>
+    <p>Khi bạn cuộn trang đi một khoảng <strong>Y</strong> pixel, nội dung văn bản di chuyển đúng <strong>100%</strong> khoảng cách đó. Trong khi đó, JavaScript dịch chuyển lớp ảnh nền theo <code>translate3d(0, Y × speed, 0)</code>.</p>
+    <div class="info-grid">
+      <article class="info-card"><h3>Mượt ở 60fps</h3><p>Sử dụng <code>requestAnimationFrame()</code> kết hợp <code>translate3d()</code> giúp trình duyệt xử lý trên GPU, tránh giật khung hình.</p></article>
+      <article class="info-card"><h3>Không hở mép ảnh</h3><p>Lớp nền mở rộng biên trên/dưới (<code>inset: -15% 0</code>) nên khi dịch chuyển không bị lộ khoảng trống trắng.</p></article>
+    </div>
+  </section>
+
+  <section class="parallax-banner" id="bannerSection">
+    <div class="parallax-bg" id="bannerBg"></div>
+    <div class="banner-card">
+      <div class="section-tag">Lớp thị sai thứ hai</div>
+      <h2 style="font-size:22px;margin-bottom:10px;">Tính toán theo vị trí khung nhìn</h2>
+      <p style="font-size:14px;color:var(--text-muted);">Lấy vị trí tương đối qua <code>getBoundingClientRect().top</code> để ảnh nền giữa trang luôn cân đối khi cuộn tới.</p>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="section-tag">Tùy chỉnh trực tiếp</div>
+    <h2>Thử đổi hệ số tốc độ ở góc trên bên phải</h2>
+    <p>Hệ số càng gần <strong>0.2x</strong> thì ảnh nền càng bám sát nội dung; hệ số càng tăng lên <strong>0.6x</strong> thì độ sâu thị sai càng rõ rệt.</p>
+  </section>
+
+  <footer>Bài tập K7 — Parallax Scrolling với JavaScript thuần</footer>
+
+  <script>
+    const heroBg = document.getElementById("heroBg");
+    const bannerSection = document.getElementById("bannerSection");
+    const bannerBg = document.getElementById("bannerBg");
+    const scrollVal = document.getElementById("scrollVal");
+    const offsetVal = document.getElementById("offsetVal");
+    let parallaxSpeed = 0.4, ticking = false;
+
+    function updateParallax() {
+      const y = window.scrollY;
+      const heroOffset = y * parallaxSpeed;
+      heroBg.style.transform = `translate3d(0, ${heroOffset}px, 0)`;
+      const rect = bannerSection.getBoundingClientRect();
+      bannerBg.style.transform = `translate3d(0, ${-rect.top * (parallaxSpeed * 0.6)}px, 0)`;
+      scrollVal.textContent = `${Math.round(y)}px`;
+      offsetVal.textContent = `${Math.round(heroOffset)}px`;
+      ticking = false;
+    }
+
+    window.addEventListener("scroll", () => {
+      if (!ticking) { window.requestAnimationFrame(updateParallax); ticking = true; }
+    }, { passive: true });
+
+    document.querySelectorAll(".speed-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".speed-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        parallaxSpeed = parseFloat(btn.dataset.speed);
+        updateParallax();
+      });
+    });
+    updateParallax();
+  </script>
+</body>
+</html>
