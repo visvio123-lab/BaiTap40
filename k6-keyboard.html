@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài tập K6 - Xử Lý Sự Kiện Bàn Phím</title>
+  <style>
+    :root {
+      --bg-color: #F7F3EB; --card-bg: #FFFDF9; --text-main: #2C2420; --text-muted: #6E6259;
+      --accent: #B84A39; --surface-soft: #FAF7F0; --border-color: #E5DCCB; --dot-color: #DCD2C0;
+      --shadow: 0 12px 32px rgba(44, 36, 32, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-color); color: var(--text-main);
+      min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 24px;
+    }
+    .card {
+      background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 24px;
+      padding: 36px; max-width: 560px; width: 100%; box-shadow: var(--shadow);
+      display: grid; grid-template-columns: 1fr 190px; gap: 28px; align-items: stretch;
+    }
+    .info-col { display: flex; flex-direction: column; justify-content: space-between; }
+    .badge { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+    h1 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+    .subtitle { font-size: 14px; color: var(--text-muted); line-height: 1.5; margin-bottom: 24px; }
+    .key-guide { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+    .key-row { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--text-muted); font-weight: 500; }
+    .keycap {
+      width: 42px; height: 42px; border-radius: 10px; border: 1px solid var(--border-color);
+      border-bottom: 3px solid #D5C8B3; background-color: var(--surface-soft); color: var(--text-main);
+      font-size: 18px; font-weight: 700; display: flex; justify-content: center; align-items: center; cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+    .keycap.is-pressed { transform: translateY(2px); border-bottom-width: 1px; background-color: var(--accent); border-color: var(--accent); color: #FFFDF9; }
+    .telemetry { background-color: var(--surface-soft); border: 1px solid var(--border-color); border-radius: 14px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; font-variant-numeric: tabular-nums; }
+    .reset-btn { background: transparent; color: var(--text-main); border: 1px solid var(--border-color); border-radius: 10px; padding: 8px 14px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .reset-btn:hover { background-color: var(--bg-color); border-color: var(--text-main); }
+    .stage { position: relative; height: 320px; background-color: var(--surface-soft); background-image: radial-gradient(var(--dot-color) 1.2px, transparent 1.2px); background-size: 18px 18px; border: 1px solid var(--border-color); border-radius: 18px; overflow: hidden; }
+    .track-line { position: absolute; top: 16px; bottom: 16px; left: 50%; width: 2px; transform: translateX(-50%); background-color: var(--border-color); }
+    #movableBox {
+      position: absolute; left: 50%; width: 120px; height: 60px; transform: translateX(-50%);
+      background-color: var(--text-main); color: var(--bg-color); border-radius: 14px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      box-shadow: 0 8px 20px rgba(44, 36, 32, 0.18);
+      transition: top 0.14s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.2s ease; z-index: 2;
+    }
+    #movableBox.hit-edge { background-color: var(--accent); }
+    @media (max-width: 540px) { .card { grid-template-columns: 1fr; padding: 28px 22px; } .stage { height: 240px; } }
+  </style>
+</head>
+<body>
+  <a href="../bt39.html" class="back-home-link" style="position:fixed;top:16px;left:16px;z-index:999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#FFFDF9;color:#2C2420;border:1px solid #E5DCCB;text-decoration:none;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;font-weight:600;box-shadow:0 6px 18px rgba(44,36,32,0.08);transition:transform 0.15s ease;">← Trang chủ (BT39)</a>
+  <main class="card">
+    <section class="info-col">
+      <div>
+        <span class="badge">Bài tập K6</span>
+        <h1>Sự kiện bàn phím</h1>
+        <p class="subtitle">Nhấn phím mũi tên <strong>Lên</strong> hoặc <strong>Xuống</strong> trên bàn phím để dịch chuyển khối dọc theo trục.</p>
+        <div class="key-guide">
+          <div class="key-row"><button class="keycap" id="keyUp" type="button" aria-label="Mũi tên lên">↑</button><span>Dịch chuyển lên trên (-20px)</span></div>
+          <div class="key-row"><button class="keycap" id="keyDown" type="button" aria-label="Mũi tên xuống">↓</button><span>Dịch chuyển xuống dưới (+20px)</span></div>
+        </div>
+      </div>
+      <div class="telemetry">
+        <div><div style="font-size:12px;color:var(--text-muted);">Vị trí trục Y</div><div style="font-size:18px;font-weight:700;"><span id="posY">0</span> px</div></div>
+        <button class="reset-btn" id="resetBtn" type="button">Về giữa</button>
+      </div>
+    </section>
+    <section class="stage" id="stage">
+      <div class="track-line"></div>
+      <div id="movableBox"><span style="font-size:10px;letter-spacing:1px;text-transform:uppercase;opacity:0.7;">Block</span><span style="font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;" id="boxCoord">Y: 0</span></div>
+    </section>
+  </main>
+  <script>
+    const stage = document.getElementById("stage"), movableBox = document.getElementById("movableBox");
+    const posYText = document.getElementById("posY"), boxCoord = document.getElementById("boxCoord");
+    const keyUpEl = document.getElementById("keyUp"), keyDownEl = document.getElementById("keyDown");
+    const STEP = 20, PADDING = 12;
+    let currentY = 0;
+
+    function getBounds() { return { minY: PADDING, maxY: stage.clientHeight - movableBox.offsetHeight - PADDING }; }
+    function updatePosition(nextY) {
+      const { minY, maxY } = getBounds();
+      currentY = Math.max(minY, Math.min(nextY, maxY));
+      movableBox.classList.toggle("hit-edge", currentY === minY || currentY === maxY);
+      movableBox.style.top = `${currentY}px`;
+      posYText.textContent = Math.round(currentY);
+      boxCoord.textContent = `Y: ${Math.round(currentY)}`;
+    }
+    function centerBox() { const { minY, maxY } = getBounds(); updatePosition((minY + maxY) / 2); }
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowUp") { e.preventDefault(); keyUpEl.classList.add("is-pressed"); updatePosition(currentY - STEP); }
+      else if (e.key === "ArrowDown") { e.preventDefault(); keyDownEl.classList.add("is-pressed"); updatePosition(currentY + STEP); }
+    });
+    window.addEventListener("keyup", (e) => {
+      if (e.key === "ArrowUp") keyUpEl.classList.remove("is-pressed");
+      if (e.key === "ArrowDown") keyDownEl.classList.remove("is-pressed");
+    });
+    keyUpEl.addEventListener("click", () => updatePosition(currentY - STEP));
+    keyDownEl.addEventListener("click", () => updatePosition(currentY + STEP));
+    document.getElementById("resetBtn").addEventListener("click", centerBox);
+    centerBox();
+  </script>
+</body>
+</html>

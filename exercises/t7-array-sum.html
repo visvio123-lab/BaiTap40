@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài tập T7 - Tính tổng mảng</title>
+  <style>
+    :root {
+      --bg-color: #F7F3EB; --card-bg: #FFFDF9; --text-main: #2C2420; --text-muted: #6E6259;
+      --accent: #B84A39; --chip-bg: #FAF7F0; --border-color: #E5DCCB; --shadow: 0 12px 32px rgba(44, 36, 32, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-color); color: var(--text-main);
+      min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 24px;
+    }
+    .card {
+      background-color: var(--card-bg); border: 1px solid var(--border-color);
+      border-radius: 24px; padding: 40px 36px; max-width: 460px; width: 100%; box-shadow: var(--shadow);
+    }
+    .badge { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    h1 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+    .subtitle { font-size: 14px; color: var(--text-muted); line-height: 1.5; margin-bottom: 24px; }
+    .section-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .array-list { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; min-height: 64px; }
+    .array-chip {
+      position: relative; display: flex; flex-direction: column; align-items: center; min-width: 58px;
+      padding: 10px 14px; background-color: var(--chip-bg); border: 1px solid var(--border-color); border-radius: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease; animation: popIn 0.22s ease;
+    }
+    .array-chip:hover { transform: translateY(-2px); border-color: var(--text-main); }
+    .chip-index { font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; margin-bottom: 2px; }
+    .chip-value { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .chip-remove {
+      position: absolute; top: -6px; right: -6px; width: 18px; height: 18px; border-radius: 50%;
+      border: none; background-color: var(--text-main); color: var(--bg-color); font-size: 11px; line-height: 1;
+      cursor: pointer; opacity: 0; transition: opacity 0.2s ease, background-color 0.2s ease;
+    }
+    .array-chip:hover .chip-remove { opacity: 1; }
+    .chip-remove:hover { background-color: var(--accent); }
+    .summary-box {
+      background-color: var(--chip-bg); border: 1px solid var(--border-color); border-radius: 18px;
+      padding: 20px 22px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .formula-wrap { flex: 1; min-width: 0; }
+    .formula-title { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+    .formula-text { font-size: 14px; font-weight: 600; word-break: break-word; font-variant-numeric: tabular-nums; }
+    .total-value { font-size: 40px; font-weight: 700; color: var(--accent); line-height: 1; font-variant-numeric: tabular-nums; }
+    .controls { display: flex; gap: 8px; }
+    input[type="number"] {
+      flex: 1; background-color: var(--chip-bg); border: 1px solid var(--border-color);
+      border-radius: 12px; padding: 11px 14px; font-size: 14px; font-weight: 600; color: var(--text-main); outline: none;
+    }
+    input[type="number"]:focus { border-color: var(--text-main); }
+    input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    button.action-btn { border: none; border-radius: 12px; padding: 0 16px; font-size: 13px; font-weight: 600; cursor: pointer; transition: background-color 0.2s ease, transform 0.15s ease; white-space: nowrap; }
+    button.action-btn:active { transform: scale(0.96); }
+    .btn-add { background-color: var(--text-main); color: var(--bg-color); }
+    .btn-add:hover { background-color: var(--accent); }
+    .btn-reset { background-color: transparent; color: var(--text-main); border: 1px solid var(--border-color) !important; }
+    .btn-reset:hover { background-color: var(--border-color); }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+  </style>
+</head>
+<body>
+  <a href="../bt39.html" class="back-home-link" style="position:fixed;top:16px;left:16px;z-index:999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#FFFDF9;color:#2C2420;border:1px solid #E5DCCB;text-decoration:none;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;font-weight:600;box-shadow:0 6px 18px rgba(44,36,32,0.08);transition:transform 0.15s ease;">← Trang chủ (BT39)</a>
+  <main class="card">
+    <span class="badge">Bài tập T7</span>
+    <h1>Tính tổng mảng số</h1>
+    <p class="subtitle">Hiển thị từng phần tử kèm chỉ mục và tính tổng tự động bằng <code>reduce()</code>.</p>
+    <div class="section-label"><span>Mảng hiện tại</span><span id="arrayCount">4 phần tử</span></div>
+    <div class="array-list" id="arrayList"></div>
+    <div class="summary-box">
+      <div class="formula-wrap">
+        <div class="formula-title">Phép tính</div>
+        <div class="formula-text" id="formulaText">1 + 5 + 10 + 2</div>
+      </div>
+      <div class="total-value" id="totalValue">18</div>
+    </div>
+    <div class="controls">
+      <input type="number" id="newNumber" placeholder="Thêm số mới..." autocomplete="off">
+      <button class="action-btn btn-add" id="addBtn" type="button">Thêm</button>
+      <button class="action-btn btn-reset" id="resetBtn" type="button">Mặc định</button>
+    </div>
+  </main>
+  <script>
+    const DEFAULT_ARRAY = [1, 5, 10, 2];
+    let numbers = [...DEFAULT_ARRAY];
+    const arrayList = document.getElementById("arrayList");
+    const arrayCount = document.getElementById("arrayCount");
+    const formulaText = document.getElementById("formulaText");
+    const totalValue = document.getElementById("totalValue");
+    const newNumberInput = document.getElementById("newNumber");
+    const addBtn = document.getElementById("addBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    function calculateSum(arr) { return arr.reduce((acc, current) => acc + current, 0); }
+
+    function render() {
+      arrayList.innerHTML = "";
+      arrayCount.textContent = `${numbers.length} phần tử`;
+      if (numbers.length === 0) { formulaText.textContent = "Mảng rỗng"; totalValue.textContent = "0"; return; }
+      numbers.forEach((num, index) => {
+        const chip = document.createElement("div");
+        chip.className = "array-chip";
+        chip.innerHTML = `<span class="chip-index">[${index}]</span><span class="chip-value">${num}</span><button class="chip-remove" type="button" title="Xóa phần tử">&times;</button>`;
+        chip.querySelector(".chip-remove").addEventListener("click", () => { numbers.splice(index, 1); render(); });
+        arrayList.appendChild(chip);
+      });
+      formulaText.textContent = numbers.map((n) => (n < 0 ? `(${n})` : n)).join(" + ");
+      totalValue.textContent = calculateSum(numbers);
+    }
+
+    function addNumber() {
+      const val = newNumberInput.value.trim();
+      if (val === "") return;
+      numbers.push(Number(val));
+      newNumberInput.value = "";
+      newNumberInput.focus();
+      render();
+    }
+
+    addBtn.addEventListener("click", addNumber);
+    newNumberInput.addEventListener("keydown", (e) => { if (e.key === "Enter") addNumber(); });
+    resetBtn.addEventListener("click", () => { numbers = [...DEFAULT_ARRAY]; render(); });
+    render();
+  </script>
+</body>
+</html>

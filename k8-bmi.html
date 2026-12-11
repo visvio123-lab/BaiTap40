@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài tập K8 - Tính Chỉ Số BMI và Phân Loại</title>
+  <style>
+    :root {
+      --bg-color: #F7F3EB; --card-bg: #FFFDF9; --text-main: #2C2420; --text-muted: #6E6259;
+      --accent: #B84A39; --color-under: #C48B28; --color-normal: #3E6B52; --color-over: #B84A39;
+      --surface-soft: #FAF7F0; --border-color: #E5DCCB; --shadow: 0 12px 32px rgba(44, 36, 32, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-color); color: var(--text-main);
+      min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 24px;
+    }
+    .card { background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 24px; padding: 36px; max-width: 460px; width: 100%; box-shadow: var(--shadow); }
+    .badge { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+    h1 { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+    .subtitle { font-size: 14px; color: var(--text-muted); line-height: 1.5; margin-bottom: 26px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 18px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); margin-bottom: 8px; }
+    .input-wrap { position: relative; display: flex; align-items: center; }
+    .input-wrap input { width: 100%; background: var(--surface-soft); border: 1px solid var(--border-color); border-radius: 14px; padding: 13px 42px 13px 14px; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text-main); outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+    .input-wrap input:focus { border-color: var(--text-main); box-shadow: 0 0 0 3px rgba(44, 36, 32, 0.08); }
+    .input-wrap input::-webkit-inner-spin-button, .input-wrap input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    .unit-tag { position: absolute; right: 14px; font-size: 13px; font-weight: 600; color: var(--text-muted); pointer-events: none; }
+    .actions { display: flex; gap: 10px; margin-bottom: 24px; }
+    button { border: none; border-radius: 14px; padding: 13px 20px; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color 0.2s ease, transform 0.15s ease; }
+    button:active { transform: scale(0.97); }
+    .btn-primary { flex: 1; background: var(--text-main); color: var(--bg-color); }
+    .btn-primary:hover { background: var(--accent); }
+    .btn-reset { background: transparent; color: var(--text-main); border: 1px solid var(--border-color); }
+    .btn-reset:hover { background: var(--surface-soft); border-color: var(--text-main); }
+    .result-panel { background: var(--surface-soft); border: 1px dashed var(--border-color); border-radius: 18px; padding: 22px; transition: border-color 0.3s ease, background-color 0.3s ease; }
+    .result-placeholder { text-align: center; font-size: 14px; color: var(--text-muted); padding: 16px 0; }
+    .result-error { text-align: center; font-size: 14px; font-weight: 600; color: var(--accent); padding: 12px 0; }
+    .result-content { display: none; animation: fadeUp 0.25s ease; }
+    .result-panel.has-result { border-style: solid; }
+    .result-panel.has-result .result-content { display: block; }
+    .result-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .bmi-score { font-size: 42px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+    .category-pill { padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+    .scale-track { position: relative; height: 10px; border-radius: 999px; display: flex; overflow: hidden; background: var(--border-color); }
+    .seg-under { width: 32%; background: var(--color-under); opacity: 0.85; }
+    .seg-normal { width: 36%; background: var(--color-normal); opacity: 0.85; }
+    .seg-over { width: 32%; background: var(--color-over); opacity: 0.85; }
+    .scale-pointer { position: relative; height: 14px; margin-top: -12px; margin-bottom: 6px; }
+    .pointer-dot { position: absolute; top: 0; left: 50%; width: 14px; height: 14px; border-radius: 50%; background: var(--card-bg); border: 3px solid var(--text-main); transform: translateX(-50%); transition: left 0.4s cubic-bezier(0.22, 1, 0.36, 1); box-shadow: 0 2px 6px rgba(44, 36, 32, 0.25); }
+    .scale-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; margin-bottom: 14px; }
+    .advice-text { font-size: 13px; color: var(--text-muted); line-height: 1.5; padding-top: 12px; border-top: 1px solid var(--border-color); }
+    .status-under { border-color: rgba(196,139,40,0.4); background-color: rgba(196,139,40,0.06); }
+    .status-under .bmi-score { color: var(--color-under); }
+    .status-under .category-pill { background: rgba(196,139,40,0.16); color: #8C6014; }
+    .status-normal { border-color: rgba(62,107,82,0.4); background-color: rgba(62,107,82,0.06); }
+    .status-normal .bmi-score { color: var(--color-normal); }
+    .status-normal .category-pill { background: rgba(62,107,82,0.16); color: var(--color-normal); }
+    .status-over { border-color: rgba(184,74,57,0.4); background-color: rgba(184,74,57,0.06); }
+    .status-over .bmi-score { color: var(--color-over); }
+    .status-over .category-pill { background: rgba(184,74,57,0.15); color: var(--color-over); }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 440px) { .card { padding: 28px 22px; } .form-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <a href="../bt39.html" class="back-home-link" style="position:fixed;top:16px;left:16px;z-index:999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#FFFDF9;color:#2C2420;border:1px solid #E5DCCB;text-decoration:none;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;font-weight:600;box-shadow:0 6px 18px rgba(44,36,32,0.08);transition:transform 0.15s ease;">← Trang chủ (BT39)</a>
+  <main class="card">
+    <span class="badge">Bài tập K8</span>
+    <h1>Chỉ số BMI &amp; Phân loại</h1>
+    <p class="subtitle">Nhập cân nặng (kg) và chiều cao (m) để tính chỉ số khối cơ thể theo công thức <code>kg / m²</code>.</p>
+    <div class="form-grid">
+      <div class="field"><label for="weightInput">Cân nặng</label><div class="input-wrap"><input type="number" id="weightInput" placeholder="60" step="0.1" min="1" autocomplete="off"><span class="unit-tag">kg</span></div></div>
+      <div class="field"><label for="heightInput">Chiều cao</label><div class="input-wrap"><input type="number" id="heightInput" placeholder="1.70" step="0.01" min="0.5" autocomplete="off"><span class="unit-tag">m</span></div></div>
+    </div>
+    <div class="actions">
+      <button class="btn-primary" id="calcBtn" type="button">Tính chỉ số BMI</button>
+      <button class="btn-reset" id="resetBtn" type="button">Xóa</button>
+    </div>
+    <section class="result-panel" id="resultPanel">
+      <div class="result-placeholder" id="messageBox">Nhập thông số phía trên để xem kết quả</div>
+      <div class="result-content">
+        <div class="result-top">
+          <div><div class="bmi-score" id="bmiScore">0.0</div><div style="font-size:12px;color:var(--text-muted);margin-top:4px;">Chỉ số BMI của bạn</div></div>
+          <span class="category-pill" id="categoryPill">Bình thường</span>
+        </div>
+        <div class="scale-track"><div class="seg-under"></div><div class="seg-normal"></div><div class="seg-over"></div></div>
+        <div class="scale-pointer"><div class="pointer-dot" id="pointerDot"></div></div>
+        <div class="scale-labels"><span>&lt; 18.5</span><span>18.5 – 24.9</span><span>&ge; 25.0</span></div>
+        <p class="advice-text" id="adviceText"></p>
+      </div>
+    </section>
+  </main>
+  <script>
+    const weightInput = document.getElementById("weightInput"), heightInput = document.getElementById("heightInput");
+    const resultPanel = document.getElementById("resultPanel"), messageBox = document.getElementById("messageBox");
+    const bmiScore = document.getElementById("bmiScore"), categoryPill = document.getElementById("categoryPill");
+    const pointerDot = document.getElementById("pointerDot"), adviceText = document.getElementById("adviceText");
+
+    function evaluateBMI(w, h) {
+      const bmi = w / (h * h);
+      if (bmi < 18.5) return { bmi, label: "Thiếu cân", cls: "status-under", advice: "Cân nặng đang thấp hơn mức tiêu chuẩn. Nên bổ sung dinh dưỡng cân đối và tập luyện tăng cơ." };
+      if (bmi < 25) return { bmi, label: "Bình thường", cls: "status-normal", advice: "Chỉ số cơ thể đang ở mức cân đối. Hãy duy trì chế độ ăn uống và vận động hiện tại." };
+      return { bmi, label: "Thừa cân", cls: "status-over", advice: "Chỉ số đang cao hơn mức tiêu chuẩn. Nên điều chỉnh khẩu phần và tăng cường vận động đều đặn." };
+    }
+
+    function showError(msg) {
+      resultPanel.classList.remove("has-result", "status-under", "status-normal", "status-over");
+      messageBox.style.display = "block";
+      messageBox.className = "result-error";
+      messageBox.textContent = msg;
+    }
+
+    function handleCalculate() {
+      const w = parseFloat(weightInput.value), h = parseFloat(heightInput.value);
+      if (isNaN(w) || isNaN(h) || w <= 0 || h <= 0) { showError("Vui lòng nhập cân nặng và chiều cao hợp lệ lớn hơn 0."); return; }
+      if (h > 3) { showError("Chiều cao cần nhập theo đơn vị mét (ví dụ: 1.70 thay vì 170)."); return; }
+      const r = evaluateBMI(w, h);
+      resultPanel.classList.remove("status-under", "status-normal", "status-over");
+      resultPanel.classList.add("has-result", r.cls);
+      messageBox.style.display = "none";
+      bmiScore.textContent = r.bmi.toFixed(1);
+      categoryPill.textContent = r.label;
+      adviceText.textContent = r.advice;
+      pointerDot.style.left = `${Math.max(4, Math.min(96, ((r.bmi - 13) / 19) * 100))}%`;
+    }
+
+    document.getElementById("calcBtn").addEventListener("click", handleCalculate);
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      weightInput.value = ""; heightInput.value = "";
+      resultPanel.classList.remove("has-result", "status-under", "status-normal", "status-over");
+      messageBox.style.display = "block"; messageBox.className = "result-placeholder";
+      messageBox.textContent = "Nhập thông số phía trên để xem kết quả";
+      weightInput.focus();
+    });
+    [weightInput, heightInput].forEach((inp) => inp.addEventListener("keydown", (e) => { if (e.key === "Enter") handleCalculate(); }));
+  </script>
+</body>
+</html>
